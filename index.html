@@ -11,32 +11,119 @@
       background: #eef2f5;
       margin: 0;
       padding: 10px;
-      color: #222;
+      color: #1e293b;
     }
     .master-container {
-      max-width: 580px;
+      max-width: 620px;
       margin: 0 auto;
     }
     .header-banner {
       background: linear-gradient(135deg, #1a237e, #0d47a1);
       color: #fff;
-      padding: 16px 12px;
+      padding: 16px 12px 12px 12px;
       border-radius: 12px 12px 0 0;
       text-align: center;
       box-shadow: 0 2px 6px rgba(0,0,0,0.12);
     }
     .header-banner h2 {
       margin: 0 0 4px 0;
-      font-size: 19px;
+      font-size: 20px;
       letter-spacing: 0.2px;
     }
-    .header-banner p {
+    .header-banner .sub-org {
       margin: 0;
-      font-size: 12.5px;
-      opacity: 0.92;
+      font-size: 13px;
+      font-weight: 600;
+      color: #fde047;
     }
 
-    /* Mobile-First 2-Column Navigation Grid */
+    /* Highlighted Event & Organizer Strip below Heading */
+    .event-highlight-card {
+      background: linear-gradient(to bottom, #fffbeb, #fef3c7);
+      border-left: 4px solid #d97706;
+      border-right: 4px solid #d97706;
+      border-bottom: 2px solid #f59e0b;
+      padding: 12px;
+      font-size: 13px;
+      color: #1e293b;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+    .event-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 9px;
+    }
+    @media (max-width: 480px) {
+      .event-grid { grid-template-columns: 1fr; gap: 6px; }
+    }
+    .ev-item {
+      background: #ffffff;
+      border: 1px solid #fcd34d;
+      border-radius: 6px;
+      padding: 7px 9px;
+      line-height: 1.4;
+    }
+    .ev-item b {
+      color: #92400e;
+      display: block;
+      font-size: 11.5px;
+    }
+    .ev-item span {
+      font-weight: bold;
+      color: #0f172a;
+      font-size: 13px;
+    }
+    .org-strip {
+      background: #ffffff;
+      border: 1px solid #fde68a;
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      line-height: 1.5;
+      text-align: center;
+      font-size: 12.5px;
+    }
+    .org-strip b { color: #1a237e; }
+    .contact-strip {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      text-align: center;
+    }
+    .contact-strip .c-title {
+      font-weight: bold;
+      color: #1e3a8a;
+      display: block;
+      margin-bottom: 2px;
+    }
+    .contact-strip a {
+      color: #0d47a1;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .social-strip {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed #d97706;
+      text-align: center;
+      font-size: 12px;
+      font-weight: bold;
+      color: #78350f;
+    }
+    .social-handle {
+      background: #1a237e;
+      color: #fff;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 12px;
+      display: inline-block;
+    }
+
+    /* Mobile-First Navigation Grid */
     .tab-bar {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -64,16 +151,10 @@
       transition: all 0.15s;
       user-select: none;
     }
-    .tab-btn:active {
-      transform: scale(0.98);
-    }
     .tab-btn.ext-link {
       background: #f0fdf4;
       border-color: #86efac;
       color: #166534;
-    }
-    .tab-btn.ext-link:hover {
-      background: #dcfce7;
     }
     .tab-btn.active {
       background: #1a237e;
@@ -98,29 +179,35 @@
       display: block;
     }
 
-    /* Common Form Elements */
     h3.sec-title {
       text-align: center;
       margin: 0 0 12px 0;
       color: #1a237e;
       font-size: 17px;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 2px solid #e2e8f0;
       padding-bottom: 8px;
     }
     label {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: bold;
-      color: #333;
+      color: #334155;
       display: block;
       margin-top: 8px;
     }
-    input[type="text"], input[type="date"], input[type="password"], select, button.action-btn {
+    label span.req { color: #dc2626; }
+    input[type="text"], input[type="email"], input[type="tel"], input[type="date"], input[type="password"], select, textarea, button.action-btn {
       width: 100%;
-      padding: 12px;
-      margin: 5px 0 10px 0;
+      padding: 11px;
+      margin: 4px 0 8px 0;
       border-radius: 6px;
-      border: 1px solid #ccc;
-      font-size: 16px;
+      border: 1px solid #cbd5e1;
+      font-size: 15px;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #1a237e;
+      box-shadow: 0 0 0 2px rgba(26,35,126,0.12);
     }
     button.action-btn {
       background: #0d47a1;
@@ -128,10 +215,179 @@
       border: none;
       font-weight: bold;
       cursor: pointer;
+      margin-top: 10px;
     }
     button.action-btn:disabled {
       background: #9fa8da;
       cursor: not-allowed;
+    }
+
+    /* Instructions Box before Form */
+    .inst-card {
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .inst-card h4 {
+      margin: 0 0 8px 0;
+      color: #b45309;
+      font-size: 15.5px;
+      border-bottom: 1px solid #fde68a;
+      padding-bottom: 6px;
+    }
+    .inst-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #1e293b;
+    }
+    .inst-list li {
+      margin-bottom: 9px;
+    }
+    .inst-en {
+      display: block;
+      font-size: 12.5px;
+      color: #475569;
+      margin-top: 3px;
+    }
+    .special-note-box {
+      background: #fef2f2;
+      border-left: 4px solid #dc2626;
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-top: 10px;
+      font-size: 13px;
+      color: #7f1d1d;
+      line-height: 1.5;
+    }
+
+    /* Government Exam Style Form Stepper & Grid */
+    .gov-stepper {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      background: #f1f5f9;
+      padding: 6px;
+      border-radius: 8px;
+      gap: 4px;
+    }
+    .gov-step-pill {
+      flex: 1;
+      text-align: center;
+      padding: 7px 4px;
+      font-size: 12px;
+      font-weight: bold;
+      border-radius: 6px;
+      color: #64748b;
+    }
+    .gov-step-pill.active {
+      background: #1a237e;
+      color: #fff;
+    }
+    .gov-step-pill.done {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 520px) {
+      .form-grid-2 { grid-template-columns: 1fr; gap: 0; }
+    }
+    .info-banner {
+      background: #eff6ff;
+      border-left: 4px solid #1d4ed8;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      color: #1e3a8a;
+      margin: 8px 0;
+      line-height: 1.55;
+    }
+    .upi-highlight-box {
+      background: #fefce8;
+      border: 1.5px solid #eab308;
+      border-radius: 8px;
+      padding: 12px;
+      margin: 10px 0;
+      color: #713f12;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+    .upi-id-badge {
+      display: block;
+      background: #fff;
+      border: 1px dashed #ca8a04;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: bold;
+      color: #0f172a;
+      margin: 6px 0;
+      text-align: center;
+      user-select: all;
+    }
+    .preview-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 13.5px;
+    }
+    .preview-table th, .preview-table td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: left;
+    }
+    .preview-table th {
+      background: #f8fafc;
+      width: 40%;
+      color: #334155;
+    }
+    .btn-row-2 {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .btn-secondary {
+      background: #64748b !important;
+    }
+    .btn-success {
+      background: #0f9d58 !important;
+    }
+    .receipt-card {
+      background: #f0fdf4;
+      border: 2px solid #22c55e;
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+    }
+    .reg-id-highlight {
+      display: inline-block;
+      background: #1a237e;
+      color: #fff;
+      font-size: 20px;
+      font-weight: bold;
+      padding: 8px 18px;
+      border-radius: 8px;
+      margin: 8px 0;
+      letter-spacing: 1px;
+    }
+    .portal-highlight-note {
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      border-left: 5px solid #d97706;
+      border-radius: 6px;
+      padding: 12px;
+      margin-top: 14px;
+      text-align: left;
+      font-size: 13px;
+      color: #78350f;
+      line-height: 1.55;
     }
 
     /* Student Portal Styles */
@@ -153,11 +409,9 @@
     input[type="checkbox"] { width: 24px; height: 24px; flex-shrink: 0; cursor: pointer; }
     input[type="checkbox"]:disabled { opacity: 0.4; cursor: not-allowed; }
 
-    /* Centre Unlock Button */
     .btn-unlock-cen { width: 100%; padding: 10px; border: none; border-radius: 6px; color: #fff; font-weight: bold; cursor: pointer; background: #0284c7; margin-bottom: 6px; font-size: 14px; }
     .btn-unlocked { background: #d97706 !important; color: #fff; }
 
-    /* Library Admin Specific Styles */
     .filter-row { display: flex; gap: 8px; flex-wrap: wrap; }
     .filter-col { flex: 1; min-width: 140px; }
     .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
@@ -180,28 +434,259 @@
 <body>
 
 <div class="master-container">
+  <!-- TOP HEADER -->
   <div class="header-banner">
-    <h2>Gyan Jyoti 18th Annual Quiz 2027</h2>
-    <p>Gyan Jyoti Pustakalay, Abjuganj • Exam Date: 10 January 2027</p>
+    <h2>ज्ञान ज्योति 18वीं वार्षिक क्विज प्रतियोगिता 2027</h2>
+    <p class="sub-org">Gyan Jyoti 18th Annual Quiz Competition 2027</p>
+  </div>
+
+  <!-- HIGHLIGHTED EVENT & ORGANIZER INFO BOX -->
+  <div class="event-highlight-card">
+    <div class="event-grid">
+      <div class="ev-item">
+        <b>📅 प्रतियोगिता तिथि (Exam Date)</b>
+        <span>10 जनवरी 2027 (रविवार)</span>
+      </div>
+      <div class="ev-item">
+        <b>📍 प्रतियोगिता स्थल (Venue)</b>
+        <span>उच्चतर माध्यमिक विद्यालय, अब्जूगंज</span>
+      </div>
+      <div class="ev-item">
+        <b>🪪 प्रवेश पत्र वितरण (Admit Card)</b>
+        <span>07:30 AM</span>
+      </div>
+      <div class="ev-item">
+        <b>⏰ परीक्षा प्रारंभ (Exam Start)</b>
+        <span>09:30 AM</span>
+      </div>
+    </div>
+
+    <div class="org-strip">
+      <b>आयोजक:</b> ज्ञान ज्योति पुस्तकालय, अब्जूगंज, सुल्तानगंज &nbsp;|&nbsp; <b>संयोजक:</b> कुटीदार-संघ, अब्जूगंज
+    </div>
+
+    <div class="contact-strip">
+      <span class="c-title">📞 संपर्क सूत्र (Contact Details)</span>
+      रवि कुमार (सचिव): <a href="tel:8227898335">8227898335</a> &nbsp;|&nbsp;
+      रोहन कुमार (उपाध्यक्ष): <a href="tel:7461945369">7461945369</a> &nbsp;|&nbsp;
+      प्रिंस कुमार (कोषाध्यक्ष): <a href="tel:7061181956">7061181956</a>
+    </div>
+
+    <div class="social-strip">
+      Follow Us On: <span class="social-handle">@gyanjyotipustakalay</span> (Facebook, Instagram, YouTube, Telegram)
+    </div>
   </div>
 
   <!-- MOBILE-FIRST NAVIGATION TABS -->
   <div class="tab-bar">
-    <!-- Direct External Links (Auto-open in New Tab) -->
-    <a class="tab-btn ext-link" href="https://forms.gle/Qxw5NfCHZYcHUCz5A" target="_blank" rel="noopener">📝 Online Registration ↗</a>
+    <button class="tab-btn active" onclick="openTab('tab-reg', this)">📝 Online Registration</button>
     <a class="tab-btn ext-link" href="https://drive.google.com/drive/folders/1gurwatnShSi4k1qz76TlT9-sggK4maXy?usp=drive_link" target="_blank" rel="noopener">📚 Previous Questions ↗</a>
-
-    <!-- Internal Portals (Open right below) -->
-    <button class="tab-btn active" onclick="openTab('tab-stu', this)">🎓 Student Portal</button>
+    <button class="tab-btn" onclick="openTab('tab-stu', this)">🎓 Student Portal</button>
     <button class="tab-btn" onclick="openTab('tab-cen', this)">🏫 Centre Verification</button>
     <button class="tab-btn full-span" onclick="openTab('tab-lib', this)">🔐 Library Admin Verification</button>
   </div>
 
   <!-- ========================================== -->
-  <!-- TAB 1: STUDENT STATUS PORTAL (DEFAULT)     -->
+  <!-- TAB 1: GOVERNMENT EXAM REGISTRATION FORM   -->
   <!-- ========================================== -->
-  <div id="tab-stu" class="tab-section active">
-    <h3 class="sec-title">Student Status & Admit Card Portal</h3>
+  <div id="tab-reg" class="tab-section active">
+    <h3 class="sec-title">Online Application Form (Quiz 2027)</h3>
+
+    <!-- STEP 0: MANDATORY INSTRUCTIONS SCREEN -->
+    <div id="reg_step0">
+      <div class="inst-card">
+        <h4>📌 महत्वपूर्ण निर्देश / Important Instructions</h4>
+        <ol class="inst-list">
+          <li>
+            <b>पात्रता (Eligibility):</b> यह प्रतियोगिता कक्षा <b>FIVE से TEN</b> तक के विद्यार्थियों के लिए आयोजित की जा रही है।
+            <span class="inst-en">This competition is open to students studying in Classes FIVE to TEN.</span>
+          </li>
+          <li>
+            <b>सही विवरण भरें (Accurate Details):</b> अभ्यर्थी अपना नाम, पिता का नाम, माता का नाम एवं जन्मतिथि (DOB) अपने विद्यालय के अभिलेख (School Record) के अनुसार पूर्णतः सही दर्ज करें। यही विवरण आपके <b>Admit Card</b> एवं <b>Certificate</b> पर मुद्रित होगा।
+            <span class="inst-en">Candidates must enter their Name, Father's Name, Mother's Name, and Date of Birth (DOB) accurately as per their school records. The exact same details will be printed on your Admit Card and Certificate.</span>
+          </li>
+          <li>
+            <b>पंजीकरण शुल्क एवं भुगतान प्रक्रिया (Registration Fee &amp; Payment Process - ₹50/-):</b> आवेदन शुल्क <b>₹50/-</b> निर्धारित है, जिसका भुगतान निम्नलिखित दो माध्यमों में से किसी एक द्वारा किया जा सकता है:
+            <br>• <b>ऑफ़लाइन भुगतान (Offline Payment):</b> आवेदन पत्र में अपना निकटतम <b>Payment Centre</b> चुनें तथा वहाँ <b>₹50/-</b> नकद (Cash) जमा कर रसीद प्राप्त करें एवं केंद्र से अपना भुगतान सत्यापित (Verify) करवा लें।
+            <br>• <b>ऑनलाइन भुगतान (Online Payment):</b> दिए गए <b>UPI ID</b> पर <b>₹50/-</b> का भुगतान करें तथा 12-अंकों का <b>UTR / UPI Reference Number</b> आवेदन पत्र में अनिवार्य रूप से दर्ज करें।
+            <span class="inst-en">The application fee is ₹50/-, which can be paid through either mode: Offline Payment (select your nearest Payment Centre, pay ₹50/- cash to collect your receipt, and get your payment verified by the centre) or Online Payment (pay ₹50/- to the provided UPI ID and enter the 12-digit UTR / UPI Reference Number).</span>
+          </li>
+          <li>
+            <b>विशिष्ट पंजीकरण संख्या एवं रसीद (Unique Registration ID &amp; Receipt):</b> आवेदन सबमिट करते ही स्क्रीन पर (तथा पंजीकृत ईमेल पर) आपका <b>Unique Registration ID (GJQ27-xxxx)</b> प्रदर्शित होगा। ऑफ़लाइन भुगतान की स्थिति में इस Registration ID के माध्यम से <b>Payment Centre</b> पर नकद राशि जमा कर रसीद अवश्य प्राप्त करें। इसी रसीद के आधार पर प्रतियोगिता के दिन आपको प्रवेश पत्र (Admit Card) प्रदान किया जाएगा।
+            <span class="inst-en">Upon submitting the form, your Unique Registration ID (GJQ27-xxxx) will be displayed on the screen (and sent via email). For offline payments, deposit the cash at your selected Payment Centre using this Registration ID and collect the official receipt. Your Admit Card will be issued on the day of the quiz only upon presenting this receipt.</span>
+          </li>
+          <li>
+            <b>स्टूडेंट पोर्टल की सुविधाएँ (Student Portal Facilities):</b> आवेदन सबमिट करने के पश्चात अभ्यर्थी <b>Student Portal</b> के माध्यम से अपनी Registration ID से संबंधित विवरण, Payment Status की स्थिति की जाँच कर सकते हैं तथा परीक्षा से जुड़ी सूचनाएँ, Admit Card, Result एवं Certificate देख व डाउनलोड कर सकते हैं।
+            <span class="inst-en">After submitting the application, candidates can use the Student Portal to check their Registration ID details and Payment Status, as well as view and download their Admit Card, Result, and Certificate.</span>
+          </li>
+        </ol>
+
+        <div class="special-note-box">
+          <b>विशेष नोट (Important Note):</b> अभ्यर्थियों को स्वयं <b>Admit Card Print</b> करवाने की आवश्यकता नहीं है। प्रतियोगिता के दिन परीक्षा केंद्र पर आधिकारिक <b>Admit Card</b> का वितरण किया जाएगा।
+          <span class="inst-en" style="color:#991b1b;">Candidates do not need to print their Admit Card themselves. Official Admit Cards will be distributed at the examination venue on the day of the quiz.</span>
+        </div>
+      </div>
+
+      <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer; background:#f8fafc; padding:10px; border-radius:6px; border:1px solid #cbd5e1;">
+        <input type="checkbox" id="reg_readInst" style="width:20px; height:20px; margin-top:2px;">
+        <span style="font-size:13px; color:#0f172a;">मैंने ऊपर दिए गए सभी निर्देशों को ध्यानपूर्वक पढ़ और समझ लिया है। (I have read and understood all instructions.)</span>
+      </label>
+
+      <button class="action-btn" onclick="reg_startApplication()">Proceed to Application Form ➔</button>
+    </div>
+
+    <!-- FORM STEPPER (SHOWN AFTER INSTRUCTIONS) -->
+    <div id="reg_formWrapper" style="display:none;">
+      <div class="gov-stepper" id="reg_stepper">
+        <div class="gov-step-pill active" id="pill_1">1. Candidate Details</div>
+        <div class="gov-step-pill" id="pill_2">2. Fee &amp; Centre</div>
+        <div class="gov-step-pill" id="pill_3">3. Preview &amp; Submit</div>
+      </div>
+
+      <!-- STEP 1: PERSONAL & ACADEMIC DETAILS -->
+      <div id="reg_step1">
+        <div class="form-grid-2">
+          <div>
+            <label>Candidate's Full Name <span class="req">*</span></label>
+            <input type="text" id="reg_name" placeholder="IN CAPITAL LETTERS" oninput="this.value=this.value.toUpperCase()">
+          </div>
+          <div>
+            <label>Father's Name <span class="req">*</span></label>
+            <input type="text" id="reg_father" placeholder="FATHER'S FULL NAME" oninput="this.value=this.value.toUpperCase()">
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label>Mother's Name <span class="req">*</span></label>
+            <input type="text" id="reg_mother" placeholder="MOTHER'S FULL NAME" oninput="this.value=this.value.toUpperCase()">
+          </div>
+          <div>
+            <label>Date of Birth (DOB) <span class="req">*</span></label>
+            <input type="date" id="reg_dob">
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label>Gender <span class="req">*</span></label>
+            <select id="reg_gender">
+              <option value="">-- Select Gender --</option>
+              <option value="MALE">MALE</option>
+              <option value="FEMALE">FEMALE</option>
+            </select>
+          </div>
+          <div>
+            <label>Class <span class="req">*</span></label>
+            <select id="reg_class">
+              <option value="">-- Select Class --</option>
+              <option value="FIVE">FIVE</option>
+              <option value="SIX">SIX</option>
+              <option value="SEVEN">SEVEN</option>
+              <option value="EIGHT">EIGHT</option>
+              <option value="NINE">NINE</option>
+              <option value="TEN">TEN</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label>WhatsApp / Mobile Number <span class="req">*</span></label>
+            <input type="tel" id="reg_mobile" maxlength="10" inputmode="numeric" placeholder="10-Digit Mobile No." oninput="this.value=this.value.replace(/\D/g,'')">
+          </div>
+          <div>
+            <label>Email ID (Optional)</label>
+            <input type="email" id="reg_email" placeholder="example@gmail.com">
+          </div>
+        </div>
+
+        <label>Name of School / Institute <span class="req">*</span></label>
+        <input type="text" id="reg_school" placeholder="SCHOOL OR COACHING NAME" oninput="this.value=this.value.toUpperCase()">
+
+        <label>Full Address (Village / Post / Block) <span class="req">*</span></label>
+        <input type="text" id="reg_address" placeholder="VILLAGE, POST, BLOCK, DISTRICT" oninput="this.value=this.value.toUpperCase()">
+
+        <div class="btn-row-2">
+          <button class="action-btn btn-secondary" onclick="reg_backToInstructions()">⬅ Instructions</button>
+          <button class="action-btn" onclick="reg_goStep2()">Save &amp; Next ➔</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: PAYMENT & CENTRE SELECTION -->
+      <div id="reg_step2" style="display:none;">
+        <div class="info-banner">
+          <b>आवेदन शुल्क / Application Fee: ₹50/-</b><br>
+          • नकद भुगतान के लिए <b>Cash at Payment Centre</b> चुनें।<br>
+          <span style="font-size:12.5px; color:#1e40af;">Select <b>Cash at Payment Centre</b> for cash payment.</span><br>
+          • Online भुगतान के लिए <b>Online/UPI</b> चुनें।<br>
+          <span style="font-size:12.5px; color:#1e40af;">Select <b>Online/UPI</b> for online payment.</span>
+        </div>
+
+        <label>Select Payment Mode / भुगतान का माध्यम चुनें <span class="req">*</span></label>
+        <select id="reg_mode" onchange="reg_onModeChange()">
+          <option value="">-- Select Payment Mode --</option>
+          <option value="CASH AT PAYMENT CENTRE">Cash at Payment Centre</option>
+          <option value="ONLINE / UPI">Online/UPI</option>
+        </select>
+
+        <div id="reg_centreBox" style="display:none;">
+          <label>Select Payment Centre / पेमेंट सेंटर चुनें <span class="req">*</span></label>
+          <select id="reg_centreSelect">
+            <option value="">-- Loading Centres... --</option>
+          </select>
+        </div>
+
+        <div id="reg_upiBox" style="display:none;">
+          <div class="upi-highlight-box">
+            <b>ऑनलाइन भुगतान विवरण / Online Payment Details:</b>
+            <span class="upi-id-badge">UPI ID : 8227898335@kotakbank (RAVI Kumar)</span>
+            उक्त UPI ID पर <b>₹50 भुगतान करें</b> और <b>12-डिजिट का UTR / UPI Reference Number</b> दर्ज करें।
+            <span class="inst-en" style="color:#854d0e; margin-top:4px;">Pay <b>₹50</b> to the above UPI ID and enter the <b>12-digit UTR / UPI Reference Number</b> below.</span>
+          </div>
+          <label>12-Digit UTR / UPI Reference Number <span class="req">*</span></label>
+          <input type="text" id="reg_utr" maxlength="12" inputmode="numeric" placeholder="Enter 12-Digit UTR / UPI Reference Number" oninput="this.value=this.value.replace(/\D/g,'')">
+        </div>
+
+        <div class="btn-row-2">
+          <button class="action-btn btn-secondary" onclick="reg_goStep1()">⬅ Back</button>
+          <button class="action-btn" onclick="reg_goStep3()">Preview Application ➔</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: APPLICATION PREVIEW & FINAL SUBMIT -->
+      <div id="reg_step3" style="display:none;">
+        <div class="info-banner">
+          <b>Final Preview / अंतिम पूर्वावलोकन:</b><br>
+          कृपया नीचे भरी गई सभी जानकारियों की जाँच कर लें। सबमिट करने के बाद बदलाव नहीं होगा।<br>
+          <span style="font-size:12.5px; color:#1e40af;">Please verify all entered details below. No changes will be allowed after submission.</span>
+        </div>
+        <table class="preview-table" id="reg_previewTable"></table>
+
+        <label style="display:flex; align-items:flex-start; gap:8px; margin-top:10px; cursor:pointer;">
+          <input type="checkbox" id="reg_agree" style="width:20px; height:20px; margin-top:2px;">
+          <span style="font-size:13px; color:#1e293b;">मैं घोषणा करता/करती हूँ कि मेरे द्वारा दी गई सभी जानकारियाँ सही हैं। (I declare that all details provided by me are true and correct.)</span>
+        </label>
+
+        <div class="btn-row-2">
+          <button class="action-btn btn-secondary" id="reg_back3Btn" onclick="reg_goStep2()">⬅ Edit Details</button>
+          <button class="action-btn btn-success" id="reg_submitBtn" onclick="reg_submitFinal()">✔ Confirm &amp; Submit</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: SUCCESS ACKNOWLEDGEMENT SLIP -->
+      <div id="reg_step4" style="display:none;">
+        <div class="receipt-card" id="reg_receiptBox"></div>
+        <button class="action-btn" onclick="reg_resetForm()">+ Register Another Student</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- TAB 2: STUDENT STATUS PORTAL               -->
+  <!-- ========================================== -->
+  <div id="tab-stu" class="tab-section">
+    <h3 class="sec-title">Student Status &amp; Admit Card Portal</h3>
     <label>Full Name or Registration ID</label>
     <input type="text" id="stu_searchBox" placeholder="Enter Full Name or ID (e.g. GJQ27-0001)">
     <label>Date of Birth (DOB)</label>
@@ -211,10 +696,10 @@
   </div>
 
   <!-- ========================================== -->
-  <!-- TAB 2: CENTRE VERIFICATION PORTAL          -->
+  <!-- TAB 3: CENTRE VERIFICATION PORTAL          -->
   <!-- ========================================== -->
   <div id="tab-cen" class="tab-section">
-    <h3 class="sec-title">Centre Payment Verification Portal</h3>
+    <h3 class="sec-title">Payment Centre Verification Portal</h3>
 
     <div id="cen_loginDiv">
       <select id="cen_centreName"><option value="">-- Loading Centres... --</option></select>
@@ -226,12 +711,12 @@
       <h4 id="cen_summaryText" style="color:#0d47a1; margin-bottom:6px;"></h4>
       <button id="cen_btnUnlockVer" class="btn-unlock-cen" onclick="cen_toggleUnlockVerified()">🔓 Unlock Verified</button>
       <div id="cen_studentList"></div>
-      <button class="action-btn" id="cen_saveBtn" onclick="cen_saveChanges()" style="background:#0f9d58;">Verify & Save</button>
+      <button class="action-btn" id="cen_saveBtn" onclick="cen_saveChanges()" style="background:#0f9d58;">Verify &amp; Save</button>
     </div>
   </div>
 
   <!-- ========================================== -->
-  <!-- TAB 3: LIBRARY ADMIN VERIFICATION PORTAL   -->
+  <!-- TAB 4: LIBRARY ADMIN VERIFICATION PORTAL   -->
   <!-- ========================================== -->
   <div id="tab-lib" class="tab-section">
     <h3 class="sec-title">Payment Verification Portal (Library)</h3>
@@ -247,9 +732,9 @@
 
       <div class="filter-row">
         <div class="filter-col">
-          <label>Coaching / Distribution Point</label>
+          <label>Payment Centre</label>
           <select id="lib_centreSelect" onchange="lib_renderStudents()">
-            <option value="ALL">All Centres & Self</option>
+            <option value="ALL">All Centres &amp; Self</option>
             <option value="Self / Online">Self / Online Only</option>
           </select>
         </div>
@@ -286,22 +771,266 @@
 </div>
 
 <script>
+  // APNA APPS SCRIPT WEB APP URL YAHAN DALEIN:
   var API_URL = "https://script.google.com/macros/s/AKfycbyDDe48bZBYuNxyEkuwIMEphAj36f-aMHyUAsimuqIzKzKVRvy9JRjKRKSb_vGrSg5E/exec";
+  var SHARED_CENTRE_LIST = [];
+
+  // ==========================================
+  // MASTER CENTRE AUTO-SYNC LOADER
+  // ==========================================
+  function syncAllCentreDropdowns() {
+    fetch(API_URL + '?action=getCentreList&_t=' + Date.now())
+      .then(function(res) { return res.json(); })
+      .then(function(names) {
+        if (!Array.isArray(names)) return;
+        SHARED_CENTRE_LIST = names;
+
+        // 1. Update Registration Form Dropdown
+        var regSel = document.getElementById('reg_centreSelect');
+        regSel.innerHTML = '<option value="">-- Select Payment Centre --</option>';
+        names.forEach(function(n) {
+          var opt = document.createElement('option');
+          opt.value = n;
+          opt.text = n;
+          regSel.appendChild(opt);
+        });
+
+        // 2. Update Centre Verification Dropdown
+        var cenSel = document.getElementById('cen_centreName');
+        cenSel.innerHTML = '<option value="">-- Select Payment Centre --</option>';
+        names.forEach(function(n) {
+          var opt = document.createElement('option');
+          opt.value = n;
+          opt.text = n;
+          cenSel.appendChild(opt);
+        });
+      })
+      .catch(function() {
+        document.getElementById('reg_centreSelect').innerHTML = '<option value="">-- Failed to load (Refresh page) --</option>';
+        document.getElementById('cen_centreName').innerHTML = '<option value="">-- Failed to load (Refresh page) --</option>';
+      });
+  }
+  syncAllCentreDropdowns();
 
   // ==========================================
   // TAB SWITCHER
   // ==========================================
   function openTab(tabId, btnEl) {
     var sections = document.querySelectorAll('.tab-section');
-    for (var i = 0; i < sections.length; i++) {
-      sections[i].classList.remove('active');
-    }
+    for (var i = 0; i < sections.length; i++) sections[i].classList.remove('active');
     var buttons = document.querySelectorAll('.tab-btn');
-    for (var j = 0; j < buttons.length; j++) {
-      buttons[j].classList.remove('active');
-    }
+    for (var j = 0; j < buttons.length; j++) buttons[j].classList.remove('active');
     document.getElementById(tabId).classList.add('active');
     btnEl.classList.add('active');
+  }
+
+  // ==========================================
+  // 0. GOVERNMENT-STYLE REGISTRATION FORM LOGIC
+  // ==========================================
+  function reg_startApplication() {
+    if (!document.getElementById('reg_readInst').checked) {
+      alert('कृपया आगे बढ़ने से पहले निर्देश पढ़ने के चेकबॉक्स पर टिक करें। (Please tick the instructions checkbox to proceed.)');
+      return;
+    }
+    document.getElementById('reg_step0').style.display = 'none';
+    document.getElementById('reg_formWrapper').style.display = 'block';
+    reg_goStep1();
+  }
+
+  function reg_backToInstructions() {
+    document.getElementById('reg_formWrapper').style.display = 'none';
+    document.getElementById('reg_step0').style.display = 'block';
+  }
+
+  function reg_setStepper(step) {
+    for (var i = 1; i <= 3; i++) {
+      var p = document.getElementById('pill_' + i);
+      p.classList.remove('active', 'done');
+      if (i < step) p.classList.add('done');
+      else if (i === step) p.classList.add('active');
+    }
+  }
+
+  function reg_goStep1() {
+    document.getElementById('reg_step1').style.display = 'block';
+    document.getElementById('reg_step2').style.display = 'none';
+    document.getElementById('reg_step3').style.display = 'none';
+    document.getElementById('reg_step4').style.display = 'none';
+    reg_setStepper(1);
+  }
+
+  function reg_goStep2() {
+    var name = document.getElementById('reg_name').value.trim();
+    var father = document.getElementById('reg_father').value.trim();
+    var mother = document.getElementById('reg_mother').value.trim();
+    var dob = document.getElementById('reg_dob').value;
+    var gender = document.getElementById('reg_gender').value;
+    var sClass = document.getElementById('reg_class').value;
+    var mobile = document.getElementById('reg_mobile').value.trim();
+    var school = document.getElementById('reg_school').value.trim();
+    var address = document.getElementById('reg_address').value.trim();
+
+    if (!name || !father || !mother || !dob || !gender || !sClass || !school || !address) {
+      alert('Please fill all mandatory (*) fields in Step 1.');
+      return;
+    }
+    if (!/^\d{10}$/.test(mobile)) {
+      alert('Please enter a valid 10-digit WhatsApp / Mobile Number.');
+      return;
+    }
+
+    document.getElementById('reg_step1').style.display = 'none';
+    document.getElementById('reg_step2').style.display = 'block';
+    document.getElementById('reg_step3').style.display = 'none';
+    reg_setStepper(2);
+  }
+
+  function reg_onModeChange() {
+    var mode = document.getElementById('reg_mode').value;
+    var cBox = document.getElementById('reg_centreBox');
+    var uBox = document.getElementById('reg_upiBox');
+
+    if (mode === 'CASH AT PAYMENT CENTRE') {
+      cBox.style.display = 'block';
+      uBox.style.display = 'none';
+    } else if (mode === 'ONLINE / UPI') {
+      cBox.style.display = 'none';
+      uBox.style.display = 'block';
+    } else {
+      cBox.style.display = 'none';
+      uBox.style.display = 'none';
+    }
+  }
+
+  function reg_goStep3() {
+    var mode = document.getElementById('reg_mode').value;
+    var centre = document.getElementById('reg_centreSelect').value;
+    var utr = document.getElementById('reg_utr').value.trim();
+
+    if (!mode) { alert('Please select Payment Mode.'); return; }
+    if (mode === 'CASH AT PAYMENT CENTRE' && !centre) {
+      alert('Please select your Payment Centre.');
+      return;
+    }
+    if (mode === 'ONLINE / UPI' && !/^\d{12}$/.test(utr)) {
+      alert('Please enter a valid 12-digit UTR / UPI Reference Number.');
+      return;
+    }
+
+    var dobRaw = document.getElementById('reg_dob').value.split('-');
+    var dobDisp = dobRaw[2] + '/' + dobRaw[1] + '/' + dobRaw[0];
+
+    var rows = [
+      ['Candidate Name', document.getElementById('reg_name').value.trim()],
+      ["Father's Name", document.getElementById('reg_father').value.trim()],
+      ["Mother's Name", document.getElementById('reg_mother').value.trim()],
+      ['Date of Birth', dobDisp],
+      ['Gender / Class', document.getElementById('reg_gender').value + ' / ' + document.getElementById('reg_class').value],
+      ['Mobile / Email', document.getElementById('reg_mobile').value.trim() + ' / ' + (document.getElementById('reg_email').value.trim() || 'Not Provided')],
+      ['School / Institute', document.getElementById('reg_school').value.trim()],
+      ['Full Address', document.getElementById('reg_address').value.trim()],
+      ['Payment Mode', mode],
+      [mode === 'ONLINE / UPI' ? 'UTR / UPI Ref No.' : 'Payment Centre', mode === 'ONLINE / UPI' ? utr : centre]
+    ];
+
+    var tblHtml = '';
+    rows.forEach(function(r) {
+      tblHtml += '<tr><th>' + r[0] + '</th><td><b>' + r[1] + '</b></td></tr>';
+    });
+    document.getElementById('reg_previewTable').innerHTML = tblHtml;
+    document.getElementById('reg_agree').checked = false;
+
+    document.getElementById('reg_step2').style.display = 'none';
+    document.getElementById('reg_step3').style.display = 'block';
+    reg_setStepper(3);
+  }
+
+  function reg_submitFinal() {
+    if (!document.getElementById('reg_agree').checked) {
+      alert('Please tick the declaration checkbox before submitting.');
+      return;
+    }
+
+    var mode = document.getElementById('reg_mode').value;
+    var payload = {
+      name: document.getElementById('reg_name').value.trim(),
+      father: document.getElementById('reg_father').value.trim(),
+      mother: document.getElementById('reg_mother').value.trim(),
+      dob: document.getElementById('reg_dob').value,
+      gender: document.getElementById('reg_gender').value,
+      studentClass: document.getElementById('reg_class').value,
+      mobile: document.getElementById('reg_mobile').value.trim(),
+      email: document.getElementById('reg_email').value.trim(),
+      school: document.getElementById('reg_school').value.trim(),
+      address: document.getElementById('reg_address').value.trim(),
+      mode: mode,
+      centre: (mode === 'ONLINE / UPI') ? '' : document.getElementById('reg_centreSelect').value,
+      utr: (mode === 'ONLINE / UPI') ? document.getElementById('reg_utr').value.trim() : ''
+    };
+
+    var subBtn = document.getElementById('reg_submitBtn');
+    var backBtn = document.getElementById('reg_back3Btn');
+    subBtn.disabled = true;
+    backBtn.disabled = true;
+    subBtn.innerText = 'Submitting Application...';
+
+    fetch(API_URL + '?action=registerStudent&data=' + encodeURIComponent(JSON.stringify(payload)))
+      .then(function(res) { return res.json(); })
+      .then(function(res) {
+        subBtn.disabled = false;
+        backBtn.disabled = false;
+        subBtn.innerText = '✔ Confirm & Submit';
+
+        if (!res.success) {
+          alert(res.message);
+          return;
+        }
+
+        var paymentInstruction = (res.mode === 'ONLINE / UPI')
+          ? 'आपका ऑनलाइन भुगतान विवरण दर्ज कर लिया गया है। लाइब्रेरी द्वारा UTR सत्यापित (Verify) होने के पश्चात आपका आवेदन स्वीकृत कर दिया जाएगा।<br><span style="font-size:12.5px; color:#475569;">Your online payment details have been recorded. Your application will be approved after UTR verification by the Library.</span>'
+          : 'कृपया अपने चुने हुए <b>Payment Centre</b> पर <b>₹50</b> नकद जमा कर रसीद प्राप्त करें तथा केंद्र से अपना <b>Payment Verify</b> करवा लें।<br><span style="font-size:12.5px; color:#475569;">Please deposit <b>₹50</b> cash at your selected <b>Payment Centre</b>, collect the official receipt, and get your payment verified by the centre.</span>';
+
+        document.getElementById('reg_step3').style.display = 'none';
+        document.getElementById('reg_step4').style.display = 'block';
+        document.getElementById('reg_receiptBox').innerHTML =
+          '<h3 style="color:#166534; margin:0 0 6px 0;">✔ पंजीकरण सफल / Registration Successful!</h3>' +
+          '<p style="margin:0; font-size:13.5px;">आपका आवेदन सफलतापूर्वक सबमिट हो गया है। आपकी विशिष्ट पंजीकरण संख्या नीचे दी गई है:<br>' +
+          '<span style="font-size:12.5px; color:#475569;">Your application has been submitted successfully. Your Unique Registration ID is given below:</span></p>' +
+          '<div class="reg-id-highlight">' + res.regId + '</div>' +
+          '<p style="margin:6px 0; font-size:14px;"><b>Candidate:</b> ' + res.name + ' (' + res.studentClass + ')<br>' +
+          '<b>Payment Centre:</b> ' + res.centre + '</p>' +
+          '<p style="font-size:13.5px; color:#1e293b; margin-top:8px;">' + paymentInstruction + '</p>' +
+          '<div class="portal-highlight-note">' +
+            '<b>📌 महत्वपूर्ण सूचना / IMPORTANT NOTE:</b><br>' +
+            'अभ्यर्थी <b>Student Portal</b> पर जाकर अपनी Registration ID एवं जन्मतिथि के माध्यम से अपने आवेदन एवं भुगतान की स्थिति (Status) की जाँच कर सकते हैं। <b>Admit Card</b> जारी होने के पश्चात इसे डाउनलोड करने की आवश्यकता नहीं है—यह केवल अवलोकन (देखने) के लिए प्रदान किया गया है। आधिकारिक <b>Admit Card</b> का वितरण क्विज प्रतियोगिता के दिन परीक्षा केंद्र पर किया जाएगा।' +
+            '<span style="display:block; margin-top:5px; font-size:12.5px; color:#92400e;">Candidates can visit the <b>Student Portal</b> to check their application and payment status using their Registration ID and Date of Birth. Once issued, there is no need to download or print the <b>Admit Card</b>—it is provided on the portal for viewing purposes only. Official <b>Admit Cards</b> will be distributed at the examination venue on the day of the quiz.</span>' +
+          '</div>';
+      })
+      .catch(function() {
+        subBtn.disabled = false;
+        backBtn.disabled = false;
+        subBtn.innerText = '✔ Confirm & Submit';
+        alert('Network error while submitting. Please try again.');
+      });
+  }
+
+  function reg_resetForm() {
+    document.getElementById('reg_name').value = '';
+    document.getElementById('reg_father').value = '';
+    document.getElementById('reg_mother').value = '';
+    document.getElementById('reg_dob').value = '';
+    document.getElementById('reg_gender').value = '';
+    document.getElementById('reg_class').value = '';
+    document.getElementById('reg_mobile').value = '';
+    document.getElementById('reg_email').value = '';
+    document.getElementById('reg_school').value = '';
+    document.getElementById('reg_address').value = '';
+    document.getElementById('reg_mode').value = '';
+    document.getElementById('reg_centreSelect').value = '';
+    document.getElementById('reg_utr').value = '';
+    document.getElementById('reg_readInst').checked = false;
+    reg_onModeChange();
+    reg_backToInstructions();
   }
 
   // ==========================================
@@ -322,10 +1051,10 @@
         }
         var html = '';
         list.forEach(function(s) {
-          var isSelf = String(s.mode).toLowerCase().indexOf('self') !== -1;
+          var isSelf = String(s.mode).toLowerCase().indexOf('online') !== -1 || String(s.mode).toLowerCase().indexOf('self') !== -1;
           var libStat = String(s.libStatus || '').trim().toLowerCase();
           var centreStat = String(s.centreStatus || '').trim().toLowerCase();
-          var centreName = s.centre || 'Centre';
+          var centreName = s.centre || 'Payment Centre';
 
           var step2 = isSelf ? '<span class="badge-ok">✔ Self/Online Mode</span>' :
                       (centreStat === 'verified by centre' ? '<span class="badge-ok">✔ Verified by ' + centreName + '</span>' : '<span class="badge-wait">⏳ Pending at ' + centreName + '</span>');
@@ -335,7 +1064,7 @@
                       '<span class="badge-wait">⏳ Pending Library Approval</span>';
 
           var step4 = (libStat === 'approved' && s.rollNo !== 'Not Allotted') ?
-                      '<b>Roll No: ' + s.rollNo + '</b>' + (s.admitCard ? '<br><a class="btn-link" href="' + s.admitCard + '" target="_blank">Download Admit Card</a>' : ' (Admit Card soon)') :
+                      '<b>Roll No: ' + s.rollNo + '</b>' + (s.admitCard ? '<br><a class="btn-link" href="' + s.admitCard + '" target="_blank">View Admit Card</a><br><small style="color:#b45309;">(Download/Print करने की आवश्यकता नहीं है; परीक्षा केंद्र पर वितरण होगा / No need to print; will be distributed at exam venue)</small>' : ' (Admit Card soon)') :
                       (libStat === 'rejected') ? '<span class="badge-rej">Not Applicable (Rejected by Library)</span>' :
                       '<span style="color:gray;">Available after Library Approval</span>';
 
@@ -348,10 +1077,10 @@
           html += '<div class="step-box"><h4 style="margin:0 0 6px 0;">' + s.name + ' (' + s.regId + ')</h4>' +
                   '<p style="margin:0 0 10px 0;">Father: ' + s.father + ' | Class: ' + s.studentClass + '</p><hr>' +
                   '<p><b>Step 1 (Registration):</b> <span class="badge-ok">✔ Completed</span></p>' +
-                  '<p><b>Step 2 (Centre Verification):</b> ' + step2 + '</p>' +
+                  '<p><b>Step 2 (Payment Centre Verification):</b> ' + step2 + '</p>' +
                   '<p><b>Step 3 (Library Final Approval):</b> ' + step3 + '</p>' +
-                  '<p><b>Step 4 (Roll No & Admit Card):</b> ' + step4 + '</p>' +
-                  '<p><b>Step 5 (Result & Certificate):</b> ' + step5 + '</p></div>';
+                  '<p><b>Step 4 (Roll No &amp; Admit Card):</b> ' + step4 + '</p>' +
+                  '<p><b>Step 5 (Result &amp; Certificate):</b> ' + step5 + '</p></div>';
         });
         document.getElementById('stu_resultArea').innerHTML = html;
       })
@@ -366,31 +1095,10 @@
   var cen_studentData = [];
   var cen_unlockVerified = false;
 
-  function cen_loadCentreDropdown() {
-    var sel = document.getElementById('cen_centreName');
-    fetch(API_URL + '?action=getCentreList&_t=' + Date.now())
-      .then(function(res) { return res.json(); })
-      .then(function(names) {
-        sel.innerHTML = '<option value="">-- Select Coaching / Centre --</option>';
-        if (Array.isArray(names)) {
-          names.forEach(function(n) {
-            var opt = document.createElement('option');
-            opt.value = n;
-            opt.text = n;
-            sel.appendChild(opt);
-          });
-        }
-      })
-      .catch(function() {
-        sel.innerHTML = '<option value="">-- Failed to load centres (Refresh page) --</option>';
-      });
-  }
-  cen_loadCentreDropdown();
-
   function cen_loadStudents() {
     var centre = document.getElementById('cen_centreName').value;
     var pin = document.getElementById('cen_centrePin').value.trim();
-    if (!centre || !pin) { alert('Please select centre and enter 6-digit PIN.'); return; }
+    if (!centre || !pin) { alert('Please select Payment Centre and enter 6-digit PIN.'); return; }
 
     var btn = document.getElementById('cen_viewBtn');
     btn.disabled = true;
@@ -407,8 +1115,7 @@
         cen_updateUnlockBtnUI();
 
         cen_studentData = (res.students || []).map(function(s) {
-          var isSavedVer = (String(s.centreStatus || '').trim().toLowerCase() === 'verified by centre');
-          s.savedVerified = isSavedVer;
+          s.savedVerified = (String(s.centreStatus || '').trim().toLowerCase() === 'verified by centre');
           return s;
         });
 
@@ -419,7 +1126,7 @@
       .catch(function() {
         btn.disabled = false;
         btn.innerText = 'View Students';
-        alert('Network error while loading students. Please try again.');
+        alert('Network error while loading students.');
       });
   }
 
@@ -445,7 +1152,7 @@
     var verifiedCount = 0;
 
     if (cen_studentData.length === 0) {
-      document.getElementById('cen_studentList').innerHTML = '<p style="text-align:center; color:#666; padding:15px;">No students registered under this centre yet.</p>';
+      document.getElementById('cen_studentList').innerHTML = '<p style="text-align:center; color:#666; padding:15px;">No students registered under this Payment Centre yet.</p>';
       document.getElementById('cen_summaryText').innerText = 'Total Verified: 0 | Total Fee: ₹0';
       return;
     }
@@ -461,32 +1168,22 @@
       if (isChecked) verifiedCount++;
 
       var isLocked = isApproved || isRejected || (s.savedVerified && !cen_unlockVerified);
-
-      var cardClass = isApproved ? 'locked-app' :
-                      (isRejected ? 'locked-rej' :
-                      (s.savedVerified ? 'centre-ver' : ''));
+      var cardClass = isApproved ? 'locked-app' : (isRejected ? 'locked-rej' : (s.savedVerified ? 'centre-ver' : ''));
 
       var statusNote = '';
-      if (isApproved) {
-        statusNote = '<br><span class="txt-app">Library Approved (Locked)</span>';
-      } else if (isRejected) {
-        statusNote = '<br><span class="txt-rej">Library Rejected (Locked)</span>';
-      } else if (s.savedVerified) {
-        statusNote = '<br><span class="txt-cver">✔ Verified by Centre' + (!cen_unlockVerified ? ' (Locked)' : ' (Unlocked)') + '</span>';
-      }
+      if (isApproved) statusNote = '<br><span class="txt-app">Library Approved (Locked)</span>';
+      else if (isRejected) statusNote = '<br><span class="txt-rej">Library Rejected (Locked)</span>';
+      else if (s.savedVerified) statusNote = '<br><span class="txt-cver">✔ Verified by Centre' + (!cen_unlockVerified ? ' (Locked)' : ' (Unlocked)') + '</span>';
 
       html += '<div class="card ' + cardClass + '">' +
-                '<div>' +
-                  '<b>' + s.name + '</b> (' + s.regId + ')<br>' +
-                  '<small>Father: ' + s.father + ' | Class: ' + s.studentClass + '</small>' +
-                  statusNote +
-                '</div>' +
+                '<div><b>' + s.name + '</b> (' + s.regId + ')<br>' +
+                '<small>Father: ' + s.father + ' | Class: ' + s.studentClass + '</small>' + statusNote + '</div>' +
                 '<input type="checkbox" ' + (isChecked ? 'checked' : '') + ' ' + (isLocked ? 'disabled' : '') + ' onchange="cen_toggleCheck(' + idx + ', this.checked)">' +
               '</div>';
     });
 
     document.getElementById('cen_studentList').innerHTML = html;
-    document.getElementById('cen_summaryText').innerText = 'Total Verified: ' + verifiedCount + ' | Total Fee: ₹' + (verifiedCount * 60);
+    document.getElementById('cen_summaryText').innerText = 'Total Verified: ' + verifiedCount + ' | Total Fee: ₹' + (verifiedCount * 50);
   }
 
   function cen_toggleCheck(idx, val) {
@@ -511,11 +1208,8 @@
         saveBtn.disabled = false;
         saveBtn.innerText = 'Verify & Save';
         alert(res.message);
-
         if (res.success) {
-          cen_studentData.forEach(function(s) {
-            s.savedVerified = (s.centreStatus === 'Verified by Centre');
-          });
+          cen_studentData.forEach(function(s) { s.savedVerified = (s.centreStatus === 'Verified by Centre'); });
           cen_unlockVerified = false;
           cen_updateUnlockBtnUI();
           cen_renderList();
@@ -524,7 +1218,7 @@
       .catch(function() {
         saveBtn.disabled = false;
         saveBtn.innerText = 'Verify & Save';
-        alert('Error saving verification status. Please try again.');
+        alert('Error saving verification status.');
       });
   }
 
@@ -540,14 +1234,8 @@
   function lib_loginAdmin() {
     var name = document.getElementById('lib_adminName').value.trim();
     var pin = document.getElementById('lib_adminPin').value.trim();
-    if (name.length < 3) {
-      alert('Please enter Verifier Name.');
-      return;
-    }
-    if (!/^\d{6}$/.test(pin)) {
-      alert('Please enter a valid 6-digit PIN.');
-      return;
-    }
+    if (name.length < 3) { alert('Please enter Verifier Name.'); return; }
+    if (!/^\d{6}$/.test(pin)) { alert('Please enter a valid 6-digit PIN.'); return; }
     lib_savedAdminName = name;
     lib_savedPin = pin;
     lib_fetchStudents(true);
@@ -557,16 +1245,12 @@
     lib_unlockApproved = false;
     lib_unlockRejected = false;
     lib_updateUnlockButtonsUI();
-
     document.getElementById('lib_studentList').innerHTML = '<p>Loading students...</p>';
 
-    fetch(API_URL + '?action=getAdminStudents&pin=' + encodeURIComponent(lib_savedPin) + '&centre=ALL&_t=' + Date.now())
+    fetch(API_URL + '?action=getAdminStudents&pin=' + encodeURIComponent(lib_savedPin) + '&_t=' + Date.now())
       .then(function(res) { return res.json(); })
       .then(function(res) {
-        if (!res.success) {
-          alert(res.message);
-          return;
-        }
+        if (!res.success) { alert(res.message); return; }
         lib_allStudents = res.students || [];
         lib_populateCentreDropdown();
 
@@ -595,20 +1279,10 @@
   function lib_updateUnlockButtonsUI() {
     var btnApp = document.getElementById('lib_btnUnlockApp');
     var btnRej = document.getElementById('lib_btnUnlockRej');
-    if (lib_unlockApproved) {
-      btnApp.innerText = '🔒 Lock Approved';
-      btnApp.classList.add('btn-unlocked');
-    } else {
-      btnApp.innerText = '🔓 Unlock Approved';
-      btnApp.classList.remove('btn-unlocked');
-    }
-    if (lib_unlockRejected) {
-      btnRej.innerText = '🔒 Lock Rejected';
-      btnRej.classList.add('btn-unlocked');
-    } else {
-      btnRej.innerText = '🔓 Unlock Rejected';
-      btnRej.classList.remove('btn-unlocked');
-    }
+    btnApp.innerText = lib_unlockApproved ? '🔒 Lock Approved' : '🔓 Unlock Approved';
+    btnApp.classList.toggle('btn-unlocked', lib_unlockApproved);
+    btnRej.innerText = lib_unlockRejected ? '🔒 Lock Rejected' : '🔓 Unlock Rejected';
+    btnRej.classList.toggle('btn-unlocked', lib_unlockRejected);
   }
 
   function lib_populateCentreDropdown() {
@@ -616,33 +1290,13 @@
     var currentVal = sel.value || 'ALL';
     var centreSet = {};
 
+    SHARED_CENTRE_LIST.forEach(function(n) { if (n) centreSet[n] = true; });
     lib_allStudents.forEach(function(s) {
       var c = String(s.centre || '').trim();
-      if (c && c !== 'Self / Online') {
-        centreSet[c] = true;
-      }
+      if (c && c !== 'Self / Online') centreSet[c] = true;
     });
 
-    fetch(API_URL + '?action=getCentreList&_t=' + Date.now())
-      .then(function(res) { return res.json(); })
-      .then(function(names) {
-        if (Array.isArray(names)) {
-          names.forEach(function(n) {
-            var c = String(n || '').trim();
-            if (c) centreSet[c] = true;
-          });
-        }
-        lib_buildCentreOptions(sel, centreSet, currentVal);
-      })
-      .catch(function() {
-        lib_buildCentreOptions(sel, centreSet, currentVal);
-      });
-  }
-
-  function lib_buildCentreOptions(sel, centreSet, currentVal) {
-    sel.innerHTML = '<option value="ALL">All Centres & Self</option>' +
-                    '<option value="Self / Online">Self / Online Only</option>';
-
+    sel.innerHTML = '<option value="ALL">All Payment Centres &amp; Self</option><option value="Self / Online">Self / Online Only</option>';
     Object.keys(centreSet).sort().forEach(function(c) {
       var opt = document.createElement('option');
       opt.value = c;
@@ -658,66 +1312,45 @@
     var q = document.getElementById('lib_quickFilter').value.trim().toLowerCase();
 
     var html = '';
-    var totalShown = 0;
-    var verCount = 0;
-    var unverCount = 0;
-    var appCount = 0;
+    var totalShown = 0, verCount = 0, unverCount = 0, appCount = 0;
 
     lib_allStudents.forEach(function(s) {
       var stuCentre = String(s.centre || '').trim().toLowerCase();
-      if (selectedCentre !== 'all' && stuCentre !== selectedCentre) {
-        return;
-      }
+      if (selectedCentre !== 'all' && stuCentre !== selectedCentre) return;
 
       var isSelf = (stuCentre === 'self / online');
       var isCentreVerified = isSelf || (String(s.centreStatus || '').trim().toLowerCase() === 'verified by centre');
 
       if (verifyFilter === 'VERIFIED' && !isCentreVerified) return;
       if (verifyFilter === 'UNVERIFIED' && isCentreVerified) return;
-
-      if (q && String(s.name).toLowerCase().indexOf(q) === -1 && String(s.regId).toLowerCase().indexOf(q) === -1) {
-        return;
-      }
+      if (q && String(s.name).toLowerCase().indexOf(q) === -1 && String(s.regId).toLowerCase().indexOf(q) === -1) return;
 
       totalShown++;
-      if (isCentreVerified) verCount++;
-      else unverCount++;
+      if (isCentreVerified) verCount++; else unverCount++;
 
       var isApproved = (s.libStatus === 'Approved');
       var isRejected = (s.libStatus === 'Rejected');
       if (isApproved) appCount++;
 
       var isLocked = !isCentreVerified || (isApproved && !lib_unlockApproved) || (isRejected && !lib_unlockRejected);
-
-      var cardClass = isApproved ? 'approved' :
-                      (isRejected ? 'rejected' :
-                      (!isCentreVerified ? 'unverified' : ''));
+      var cardClass = isApproved ? 'approved' : (isRejected ? 'rejected' : (!isCentreVerified ? 'unverified' : ''));
 
       var cBadge = isSelf
-        ? '<span class="badge b-ver">Mode: Self / Online</span>'
-        : (isCentreVerified
-            ? '<span class="badge b-ver">✔ Verified by Centre</span>'
-            : '<span class="badge b-pen">⏳ Not Verified by Centre</span>');
+        ? '<span class="badge b-ver">Mode: Self / Online' + (s.utr ? ' (UTR: ' + s.utr + ')' : '') + '</span>'
+        : (isCentreVerified ? '<span class="badge b-ver">✔ Verified by Centre</span>' : '<span class="badge b-pen">⏳ Not Verified by Centre</span>');
 
       var lBadge = isApproved
         ? '<span class="badge b-app">Library: Approved' + (!lib_unlockApproved ? ' (Locked)' : ' (Unlocked)') + '</span>'
-        : (isRejected
-            ? '<span class="badge b-rej">Library: Rejected' + (!lib_unlockRejected ? ' (Locked)' : ' (Unlocked)') + '</span>'
-            : '<span class="badge b-pen">Library: Pending</span>');
+        : (isRejected ? '<span class="badge b-rej">Library: Rejected' + (!lib_unlockRejected ? ' (Locked)' : ' (Unlocked)') + '</span>' : '<span class="badge b-pen">Library: Pending</span>');
 
       var verInfo = s.verifiedBy ? '<span class="ver-note">Action: ' + s.verifiedBy + '</span>' : '';
-
       var disabledAttr = isLocked ? 'disabled' : '';
       var checkedAttr = (isApproved && !lib_unlockApproved) ? 'checked' : '';
 
       html += '<div class="card ' + cardClass + '">' +
-                '<div>' +
-                  '<b>' + s.name + '</b> (' + s.regId + ')<br>' +
-                  '<small>Father: ' + s.father + ' | Class: ' + s.studentClass + '<br>' +
-                  'Centre: <b>' + s.centre + '</b></small><br>' +
-                  cBadge + ' ' + lBadge +
-                  verInfo +
-                '</div>' +
+                '<div><b>' + s.name + '</b> (' + s.regId + ')<br>' +
+                '<small>Father: ' + s.father + ' | Class: ' + s.studentClass + '<br>Payment Centre: <b>' + s.centre + '</b></small><br>' +
+                cBadge + ' ' + lBadge + verInfo + '</div>' +
                 '<input type="checkbox" class="lib-stu-chk" data-row="' + s.row + '" data-lib-stat="' + s.libStatus + '" ' + checkedAttr + ' ' + disabledAttr + ' onchange="lib_updateSelectedSummary()">' +
               '</div>';
     });
@@ -725,34 +1358,25 @@
     document.getElementById('lib_studentList').innerHTML = html || '<p>No students found for selected filter.</p>';
     document.getElementById('lib_statsBar').innerHTML =
       'Shown: ' + totalShown + ' | Verified: ' + verCount + ' | Not Verified: ' + unverCount +
-      '<br>Library Approved: ' + appCount + ' (₹' + (appCount * 60) + ')';
+      '<br>Library Approved: ' + appCount + ' (₹' + (appCount * 50) + ')';
   }
 
   function lib_updateSelectedSummary() {
     var checked = document.querySelectorAll('.lib-stu-chk:checked:not(:disabled)').length;
     var base = document.getElementById('lib_statsBar').innerHTML.split('<br>Selected:')[0];
-    if (checked > 0) {
-      document.getElementById('lib_statsBar').innerHTML = base + '<br>Selected: ' + checked + ' (Fee: ₹' + (checked * 60) + ')';
-    } else {
-      document.getElementById('lib_statsBar').innerHTML = base;
-    }
+    document.getElementById('lib_statsBar').innerHTML = checked > 0 ? base + '<br>Selected: ' + checked + ' (Fee: ₹' + (checked * 50) + ')' : base;
   }
 
   function lib_selectAllEligible() {
-    var boxes = document.querySelectorAll('.lib-stu-chk:not(:disabled)');
-    boxes.forEach(function(cb) {
+    document.querySelectorAll('.lib-stu-chk:not(:disabled)').forEach(function(cb) {
       var st = cb.getAttribute('data-lib-stat');
-      if (st !== 'Approved' && st !== 'Rejected') {
-        cb.checked = true;
-      }
+      if (st !== 'Approved' && st !== 'Rejected') cb.checked = true;
     });
     lib_updateSelectedSummary();
   }
 
   function lib_clearAllSelection() {
-    document.querySelectorAll('.lib-stu-chk:not(:disabled)').forEach(function(cb) {
-      cb.checked = false;
-    });
+    document.querySelectorAll('.lib-stu-chk:not(:disabled)').forEach(function(cb) { cb.checked = false; });
     lib_updateSelectedSummary();
   }
 
@@ -761,15 +1385,8 @@
     document.querySelectorAll('.lib-stu-chk:checked:not(:disabled)').forEach(function(cb) {
       selectedRows.push(Number(cb.getAttribute('data-row')));
     });
-
-    if (!selectedRows.length) {
-      alert('Please select at least one unlocked student.');
-      return;
-    }
-
-    if (!confirm('Mark ' + selectedRows.length + ' selected student(s) as "' + status + '" by ' + lib_savedAdminName + '?')) {
-      return;
-    }
+    if (!selectedRows.length) { alert('Please select at least one unlocked student.'); return; }
+    if (!confirm('Mark ' + selectedRows.length + ' selected student(s) as "' + status + '" by ' + lib_savedAdminName + '?')) return;
 
     fetch(API_URL + '?action=saveAdminStatus&pin=' + encodeURIComponent(lib_savedPin) + '&adminName=' + encodeURIComponent(lib_savedAdminName) + '&status=' + encodeURIComponent(status) + '&rows=' + encodeURIComponent(JSON.stringify(selectedRows)))
       .then(function(res) { return res.json(); })
