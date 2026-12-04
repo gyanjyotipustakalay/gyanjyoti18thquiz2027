@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gyan Jyoti 18th Annual Quiz 2027 - Official Portal</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      background: #eef2f5;
+      margin: 0;
+      padding: 10px;
+      color: #222;
+    }
+    .master-container {
+      max-width: 580px;
+      margin: 0 auto;
+    }
+    .header-banner {
+      background: linear-gradient(135deg, #1a237e, #0d47a1);
+      color: #fff;
+      padding: 16px 12px;
+      border-radius: 12px 12px 0 0;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    .header-banner h2 {
+      margin: 0 0 4px 0;
+      font-size: 19px;
+      letter-spacing: 0.2px;
+    }
+    .header-banner p {
+      margin: 0;
+      font-size: 12.5px;
+      opacity: 0.92;
+    }
+
+    /* Mobile-First 2-Column Navigation Grid */
+    .tab-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #fff;
+      border-bottom: 2px solid #d0d7de;
+      padding: 8px;
+      gap: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+    .tab-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 8px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+      font-size: 13.5px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: all 0.15s;
+      user-select: none;
+    }
+    .tab-btn:active {
+      transform: scale(0.98);
+    }
+    .tab-btn.ext-link {
+      background: #f0fdf4;
+      border-color: #86efac;
+      color: #166534;
+    }
+    .tab-btn.ext-link:hover {
+      background: #dcfce7;
+    }
+    .tab-btn.active {
+      background: #1a237e;
+      color: #fff;
+      border-color: #1a237e;
+      box-shadow: 0 2px 5px rgba(26, 35, 126, 0.25);
+    }
+    .tab-btn.full-span {
+      grid-column: span 2;
+      padding: 10px;
+      font-size: 13px;
+    }
+
+    .tab-section {
+      display: none;
+      background: #fff;
+      padding: 16px;
+      border-radius: 0 0 12px 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .tab-section.active {
+      display: block;
+    }
+
+    /* Common Form Elements */
+    h3.sec-title {
+      text-align: center;
+      margin: 0 0 12px 0;
+      color: #1a237e;
+      font-size: 17px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+    label {
+      font-size: 13px;
+      font-weight: bold;
+      color: #333;
+      display: block;
+      margin-top: 8px;
+    }
+    input[type="text"], input[type="date"], input[type="password"], select, button.action-btn {
+      width: 100%;
+      padding: 12px;
+      margin: 5px 0 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    button.action-btn {
+      background: #0d47a1;
+      color: white;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button.action-btn:disabled {
+      background: #9fa8da;
+      cursor: not-allowed;
+    }
+
+    /* Student Portal Styles */
+    .step-box { background: #f8f9fa; padding: 14px; border-left: 4px solid #0d47a1; margin-top: 14px; border-radius: 4px; font-size: 14.5px; }
+    .badge-ok { color: green; font-weight: bold; }
+    .badge-wait { color: #d97706; font-weight: bold; }
+    .badge-rej { color: #dc2626; font-weight: bold; }
+    .btn-link { display: inline-block; background: #0f9d58; color: #fff; padding: 8px 14px; border-radius: 5px; text-decoration: none; font-size: 14px; font-weight: bold; margin-top: 6px; }
+
+    /* Centre & Library Card Styles */
+    .card { border: 1px solid #ddd; padding: 11px; margin: 9px 0; border-radius: 7px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .card.locked-app, .card.approved { background: #e8f5e9; border-color: #4caf50; }
+    .card.locked-rej, .card.rejected { background: #fef2f2; border-color: #ef4444; }
+    .card.centre-ver { background: #eff6ff; border-color: #60a5fa; }
+    .card.unverified { background: #f8fafc; opacity: 0.72; }
+    .txt-app { color: green; font-weight: bold; font-size: 13px; display: inline-block; margin-top: 4px; }
+    .txt-rej { color: #dc2626; font-weight: bold; font-size: 13px; display: inline-block; margin-top: 4px; }
+    .txt-cver { color: #15803d; font-weight: bold; font-size: 13px; display: inline-block; margin-top: 4px; }
+    input[type="checkbox"] { width: 24px; height: 24px; flex-shrink: 0; cursor: pointer; }
+    input[type="checkbox"]:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Centre Unlock Button */
+    .btn-unlock-cen { width: 100%; padding: 10px; border: none; border-radius: 6px; color: #fff; font-weight: bold; cursor: pointer; background: #0284c7; margin-bottom: 6px; font-size: 14px; }
+    .btn-unlocked { background: #d97706 !important; color: #fff; }
+
+    /* Library Admin Specific Styles */
+    .filter-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-col { flex: 1; min-width: 140px; }
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+    .toolbar button { flex: 1; padding: 10px 6px; font-size: 13px; margin: 0; border: none; border-radius: 6px; color: #fff; font-weight: bold; cursor: pointer; }
+    .btn-sel { background: #455a64; }
+    .btn-app { background: #0f9d58; }
+    .btn-rej { background: #dc2626; }
+    .btn-unlock-app { background: #2e7d32; }
+    .btn-unlock-rej { background: #b91c1c; }
+    .badge { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 12px; font-weight: bold; margin-top: 4px; }
+    .b-ver { background: #dcfce7; color: #166534; }
+    .b-pen { background: #fef3c7; color: #92400e; }
+    .b-app { background: #166534; color: #fff; }
+    .b-rej { background: #dc2626; color: #fff; }
+    .ver-note { display: block; font-size: 11px; color: #334155; margin-top: 4px; font-weight: bold; }
+    .stats { background: #f1f5f9; padding: 10px; border-radius: 6px; font-size: 13px; font-weight: bold; color: #0f172a; margin-bottom: 8px; line-height: 1.5; }
+    .active-user-bar { background: #e0e7ff; color: #1e3a8a; padding: 7px 10px; border-radius: 6px; font-size: 13px; font-weight: bold; margin-bottom: 10px; text-align: center; }
+  </style>
+</head>
+<body>
+
+<div class="master-container">
+  <div class="header-banner">
+    <h2>Gyan Jyoti 18th Annual Quiz 2027</h2>
+    <p>Gyan Jyoti Pustakalay, Abjuganj • Exam Date: 10 January 2027</p>
+  </div>
+
+  <!-- MOBILE-FIRST NAVIGATION TABS -->
+  <div class="tab-bar">
+    <!-- Direct External Links (Auto-open in New Tab) -->
+    <a class="tab-btn ext-link" href="https://forms.gle/Qxw5NfCHZYcHUCz5A" target="_blank" rel="noopener">📝 Online Registration ↗</a>
+    <a class="tab-btn ext-link" href="https://drive.google.com/drive/folders/1gurwatnShSi4k1qz76TlT9-sggK4maXy?usp=drive_link" target="_blank" rel="noopener">📚 Previous Questions ↗</a>
+
+    <!-- Internal Portals (Open right below) -->
+    <button class="tab-btn active" onclick="openTab('tab-stu', this)">🎓 Student Portal</button>
+    <button class="tab-btn" onclick="openTab('tab-cen', this)">🏫 Centre Verification</button>
+    <button class="tab-btn full-span" onclick="openTab('tab-lib', this)">🔐 Library Admin Verification</button>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- TAB 1: STUDENT STATUS PORTAL (DEFAULT)     -->
+  <!-- ========================================== -->
+  <div id="tab-stu" class="tab-section active">
+    <h3 class="sec-title">Student Status & Admit Card Portal</h3>
+    <label>Full Name or Registration ID</label>
+    <input type="text" id="stu_searchBox" placeholder="Enter Full Name or ID (e.g. GJQ27-0001)">
+    <label>Date of Birth (DOB)</label>
+    <input type="date" id="stu_dobBox">
+    <button class="action-btn" onclick="stu_searchStudent()">Check Status</button>
+    <div id="stu_resultArea"></div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- TAB 2: CENTRE VERIFICATION PORTAL          -->
+  <!-- ========================================== -->
+  <div id="tab-cen" class="tab-section">
+    <h3 class="sec-title">Centre Payment Verification Portal</h3>
+
+    <div id="cen_loginDiv">
+      <select id="cen_centreName"><option value="">-- Loading Centres... --</option></select>
+      <input type="password" id="cen_centrePin" maxlength="6" inputmode="numeric" placeholder="Enter 6-Digit Centre PIN">
+      <button class="action-btn" id="cen_viewBtn" style="background:#1a237e;" onclick="cen_loadStudents()">View Students</button>
+    </div>
+
+    <div id="cen_listDiv" style="display:none;">
+      <h4 id="cen_summaryText" style="color:#0d47a1; margin-bottom:6px;"></h4>
+      <button id="cen_btnUnlockVer" class="btn-unlock-cen" onclick="cen_toggleUnlockVerified()">🔓 Unlock Verified</button>
+      <div id="cen_studentList"></div>
+      <button class="action-btn" id="cen_saveBtn" onclick="cen_saveChanges()" style="background:#0f9d58;">Verify & Save</button>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- TAB 3: LIBRARY ADMIN VERIFICATION PORTAL   -->
+  <!-- ========================================== -->
+  <div id="tab-lib" class="tab-section">
+    <h3 class="sec-title">Payment Verification Portal (Library)</h3>
+
+    <div id="lib_loginDiv">
+      <input type="text" id="lib_adminName" placeholder="Enter Verifier Name">
+      <input type="password" id="lib_adminPin" maxlength="6" inputmode="numeric" placeholder="Enter 6-Digit Library PIN">
+      <button class="action-btn" style="background:#1a237e;" onclick="lib_loginAdmin()">Open Student List</button>
+    </div>
+
+    <div id="lib_panelDiv" style="display:none;">
+      <div class="active-user-bar" id="lib_activeVerifierBadge"></div>
+
+      <div class="filter-row">
+        <div class="filter-col">
+          <label>Coaching / Distribution Point</label>
+          <select id="lib_centreSelect" onchange="lib_renderStudents()">
+            <option value="ALL">All Centres & Self</option>
+            <option value="Self / Online">Self / Online Only</option>
+          </select>
+        </div>
+        <div class="filter-col">
+          <label>Centre Verification Status</label>
+          <select id="lib_verifyFilter" onchange="lib_renderStudents()">
+            <option value="ALL">All (Verified + Not Verified)</option>
+            <option value="VERIFIED">Verified by Centre Only</option>
+            <option value="UNVERIFIED">Not Verified by Centre</option>
+          </select>
+        </div>
+      </div>
+
+      <input type="text" id="lib_quickFilter" placeholder="Search by Name or Registration ID..." onkeyup="lib_renderStudents()">
+
+      <div class="stats" id="lib_statsBar">Loading...</div>
+
+      <div class="toolbar">
+        <button class="btn-sel" onclick="lib_selectAllEligible()">Select All Verified (Pending)</button>
+        <button class="btn-sel" onclick="lib_clearAllSelection()">Unselect All</button>
+      </div>
+      <div class="toolbar">
+        <button id="lib_btnUnlockApp" class="btn-unlock-app" onclick="lib_toggleUnlockApproved()">🔓 Unlock Approved</button>
+        <button id="lib_btnUnlockRej" class="btn-unlock-rej" onclick="lib_toggleUnlockRejected()">🔓 Unlock Rejected</button>
+      </div>
+      <div class="toolbar">
+        <button class="btn-app" onclick="lib_bulkUpdate('Approved')">✔ Approve Selected</button>
+        <button class="btn-rej" onclick="lib_bulkUpdate('Rejected')">✖ Reject Selected</button>
+      </div>
+
+      <div id="lib_studentList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  var API_URL = "https://script.google.com/macros/s/AKfycbyDDe48bZBYuNxyEkuwIMEphAj36f-aMHyUAsimuqIzKzKVRvy9JRjKRKSb_vGrSg5E/exec";
+
+  // ==========================================
+  // TAB SWITCHER
+  // ==========================================
+  function openTab(tabId, btnEl) {
+    var sections = document.querySelectorAll('.tab-section');
+    for (var i = 0; i < sections.length; i++) {
+      sections[i].classList.remove('active');
+    }
+    var buttons = document.querySelectorAll('.tab-btn');
+    for (var j = 0; j < buttons.length; j++) {
+      buttons[j].classList.remove('active');
+    }
+    document.getElementById(tabId).classList.add('active');
+    btnEl.classList.add('active');
+  }
+
+  // ==========================================
+  // 1. STUDENT PORTAL LOGIC
+  // ==========================================
+  function stu_searchStudent() {
+    var q = document.getElementById('stu_searchBox').value;
+    var dob = document.getElementById('stu_dobBox').value;
+    if (!q || !dob) { alert('Please enter both Name/ID and DOB.'); return; }
+    document.getElementById('stu_resultArea').innerHTML = '<p>Checking details...</p>';
+
+    fetch(API_URL + '?action=check&q=' + encodeURIComponent(q) + '&dob=' + encodeURIComponent(dob) + '&_t=' + Date.now())
+      .then(function(res) { return res.json(); })
+      .then(function(list) {
+        if (!list.length) {
+          document.getElementById('stu_resultArea').innerHTML = '<p style="color:red;">No record found. Check Name/ID and DOB.</p>';
+          return;
+        }
+        var html = '';
+        list.forEach(function(s) {
+          var isSelf = String(s.mode).toLowerCase().indexOf('self') !== -1;
+          var libStat = String(s.libStatus || '').trim().toLowerCase();
+          var centreStat = String(s.centreStatus || '').trim().toLowerCase();
+          var centreName = s.centre || 'Centre';
+
+          var step2 = isSelf ? '<span class="badge-ok">✔ Self/Online Mode</span>' :
+                      (centreStat === 'verified by centre' ? '<span class="badge-ok">✔ Verified by ' + centreName + '</span>' : '<span class="badge-wait">⏳ Pending at ' + centreName + '</span>');
+
+          var step3 = (libStat === 'approved') ? '<span class="badge-ok">✔ Approved by Library</span>' :
+                      (libStat === 'rejected') ? '<span class="badge-rej">✘ Rejected by Library (Payment Not Received)</span>' :
+                      '<span class="badge-wait">⏳ Pending Library Approval</span>';
+
+          var step4 = (libStat === 'approved' && s.rollNo !== 'Not Allotted') ?
+                      '<b>Roll No: ' + s.rollNo + '</b>' + (s.admitCard ? '<br><a class="btn-link" href="' + s.admitCard + '" target="_blank">Download Admit Card</a>' : ' (Admit Card soon)') :
+                      (libStat === 'rejected') ? '<span class="badge-rej">Not Applicable (Rejected by Library)</span>' :
+                      '<span style="color:gray;">Available after Library Approval</span>';
+
+          var step5 = (libStat === 'rejected') ? '<span class="badge-rej">Not Applicable (Rejected by Library)</span>' :
+                      (s.marks !== '' || s.certificate !== '') ?
+                      'Marks: <b>' + (s.marks || '-') + '</b> | Rank: <b>' + (s.rank || '-') + '</b>' +
+                      (s.certificate ? '<br><a class="btn-link" href="' + s.certificate + '" target="_blank">Download Certificate</a>' : '') :
+                      '<span style="color:gray;">Available after Exam Result declaration</span>';
+
+          html += '<div class="step-box"><h4 style="margin:0 0 6px 0;">' + s.name + ' (' + s.regId + ')</h4>' +
+                  '<p style="margin:0 0 10px 0;">Father: ' + s.father + ' | Class: ' + s.studentClass + '</p><hr>' +
+                  '<p><b>Step 1 (Registration):</b> <span class="badge-ok">✔ Completed</span></p>' +
+                  '<p><b>Step 2 (Centre Verification):</b> ' + step2 + '</p>' +
+                  '<p><b>Step 3 (Library Final Approval):</b> ' + step3 + '</p>' +
+                  '<p><b>Step 4 (Roll No & Admit Card):</b> ' + step4 + '</p>' +
+                  '<p><b>Step 5 (Result & Certificate):</b> ' + step5 + '</p></div>';
+        });
+        document.getElementById('stu_resultArea').innerHTML = html;
+      })
+      .catch(function() {
+        document.getElementById('stu_resultArea').innerHTML = '<p style="color:red;">Network error. Please try again.</p>';
+      });
+  }
+
+  // ==========================================
+  // 2. CENTRE VERIFICATION LOGIC
+  // ==========================================
+  var cen_studentData = [];
+  var cen_unlockVerified = false;
+
+  function cen_loadCentreDropdown() {
+    var sel = document.getElementById('cen_centreName');
+    fetch(API_URL + '?action=getCentreList&_t=' + Date.now())
+      .then(function(res) { return res.json(); })
+      .then(function(names) {
+        sel.innerHTML = '<option value="">-- Select Coaching / Centre --</option>';
+        if (Array.isArray(names)) {
+          names.forEach(function(n) {
+            var opt = document.createElement('option');
+            opt.value = n;
+            opt.text = n;
+            sel.appendChild(opt);
+          });
+        }
+      })
+      .catch(function() {
+        sel.innerHTML = '<option value="">-- Failed to load centres (Refresh page) --</option>';
+      });
+  }
+  cen_loadCentreDropdown();
+
+  function cen_loadStudents() {
+    var centre = document.getElementById('cen_centreName').value;
+    var pin = document.getElementById('cen_centrePin').value.trim();
+    if (!centre || !pin) { alert('Please select centre and enter 6-digit PIN.'); return; }
+
+    var btn = document.getElementById('cen_viewBtn');
+    btn.disabled = true;
+    btn.innerText = 'Loading Students...';
+
+    fetch(API_URL + '?action=getCentre&centre=' + encodeURIComponent(centre) + '&pin=' + encodeURIComponent(pin) + '&_t=' + Date.now())
+      .then(function(res) { return res.json(); })
+      .then(function(res) {
+        btn.disabled = false;
+        btn.innerText = 'View Students';
+        if (!res.success) { alert(res.message); return; }
+
+        cen_unlockVerified = false;
+        cen_updateUnlockBtnUI();
+
+        cen_studentData = (res.students || []).map(function(s) {
+          var isSavedVer = (String(s.centreStatus || '').trim().toLowerCase() === 'verified by centre');
+          s.savedVerified = isSavedVer;
+          return s;
+        });
+
+        document.getElementById('cen_loginDiv').style.display = 'none';
+        document.getElementById('cen_listDiv').style.display = 'block';
+        cen_renderList();
+      })
+      .catch(function() {
+        btn.disabled = false;
+        btn.innerText = 'View Students';
+        alert('Network error while loading students. Please try again.');
+      });
+  }
+
+  function cen_toggleUnlockVerified() {
+    cen_unlockVerified = !cen_unlockVerified;
+    cen_updateUnlockBtnUI();
+    cen_renderList();
+  }
+
+  function cen_updateUnlockBtnUI() {
+    var btn = document.getElementById('cen_btnUnlockVer');
+    if (cen_unlockVerified) {
+      btn.innerText = '🔒 Lock Verified';
+      btn.classList.add('btn-unlocked');
+    } else {
+      btn.innerText = '🔓 Unlock Verified';
+      btn.classList.remove('btn-unlocked');
+    }
+  }
+
+  function cen_renderList() {
+    var html = '';
+    var verifiedCount = 0;
+
+    if (cen_studentData.length === 0) {
+      document.getElementById('cen_studentList').innerHTML = '<p style="text-align:center; color:#666; padding:15px;">No students registered under this centre yet.</p>';
+      document.getElementById('cen_summaryText').innerText = 'Total Verified: 0 | Total Fee: ₹0';
+      return;
+    }
+
+    cen_studentData.forEach(function(s, idx) {
+      var libStat = String(s.libStatus || '').trim().toLowerCase();
+      var centreStat = String(s.centreStatus || '').trim().toLowerCase();
+      var isApproved = (libStat === 'approved');
+      var isRejected = (libStat === 'rejected');
+      var isCentreVerified = (centreStat === 'verified by centre');
+
+      var isChecked = isApproved || (!isRejected && isCentreVerified);
+      if (isChecked) verifiedCount++;
+
+      var isLocked = isApproved || isRejected || (s.savedVerified && !cen_unlockVerified);
+
+      var cardClass = isApproved ? 'locked-app' :
+                      (isRejected ? 'locked-rej' :
+                      (s.savedVerified ? 'centre-ver' : ''));
+
+      var statusNote = '';
+      if (isApproved) {
+        statusNote = '<br><span class="txt-app">Library Approved (Locked)</span>';
+      } else if (isRejected) {
+        statusNote = '<br><span class="txt-rej">Library Rejected (Locked)</span>';
+      } else if (s.savedVerified) {
+        statusNote = '<br><span class="txt-cver">✔ Verified by Centre' + (!cen_unlockVerified ? ' (Locked)' : ' (Unlocked)') + '</span>';
+      }
+
+      html += '<div class="card ' + cardClass + '">' +
+                '<div>' +
+                  '<b>' + s.name + '</b> (' + s.regId + ')<br>' +
+                  '<small>Father: ' + s.father + ' | Class: ' + s.studentClass + '</small>' +
+                  statusNote +
+                '</div>' +
+                '<input type="checkbox" ' + (isChecked ? 'checked' : '') + ' ' + (isLocked ? 'disabled' : '') + ' onchange="cen_toggleCheck(' + idx + ', this.checked)">' +
+              '</div>';
+    });
+
+    document.getElementById('cen_studentList').innerHTML = html;
+    document.getElementById('cen_summaryText').innerText = 'Total Verified: ' + verifiedCount + ' | Total Fee: ₹' + (verifiedCount * 60);
+  }
+
+  function cen_toggleCheck(idx, val) {
+    cen_studentData[idx].centreStatus = val ? 'Verified by Centre' : 'Pending';
+    cen_renderList();
+  }
+
+  function cen_saveChanges() {
+    var centre = document.getElementById('cen_centreName').value;
+    var pin = document.getElementById('cen_centrePin').value.trim();
+    var rowsToSave = cen_studentData.map(function(s) {
+      return { row: s.row, verified: (s.centreStatus === 'Verified by Centre') };
+    });
+
+    var saveBtn = document.getElementById('cen_saveBtn');
+    saveBtn.disabled = true;
+    saveBtn.innerText = 'Saving...';
+
+    fetch(API_URL + '?action=saveCentre&centre=' + encodeURIComponent(centre) + '&pin=' + encodeURIComponent(pin) + '&rows=' + encodeURIComponent(JSON.stringify(rowsToSave)))
+      .then(function(res) { return res.json(); })
+      .then(function(res) {
+        saveBtn.disabled = false;
+        saveBtn.innerText = 'Verify & Save';
+        alert(res.message);
+
+        if (res.success) {
+          cen_studentData.forEach(function(s) {
+            s.savedVerified = (s.centreStatus === 'Verified by Centre');
+          });
+          cen_unlockVerified = false;
+          cen_updateUnlockBtnUI();
+          cen_renderList();
+        }
+      })
+      .catch(function() {
+        saveBtn.disabled = false;
+        saveBtn.innerText = 'Verify & Save';
+        alert('Error saving verification status. Please try again.');
+      });
+  }
+
+  // ==========================================
+  // 3. LIBRARY ADMIN VERIFICATION LOGIC
+  // ==========================================
+  var lib_allStudents = [];
+  var lib_savedPin = "";
+  var lib_savedAdminName = "";
+  var lib_unlockApproved = false;
+  var lib_unlockRejected = false;
+
+  function lib_loginAdmin() {
+    var name = document.getElementById('lib_adminName').value.trim();
+    var pin = document.getElementById('lib_adminPin').value.trim();
+    if (name.length < 3) {
+      alert('Please enter Verifier Name.');
+      return;
+    }
+    if (!/^\d{6}$/.test(pin)) {
+      alert('Please enter a valid 6-digit PIN.');
+      return;
+    }
+    lib_savedAdminName = name;
+    lib_savedPin = pin;
+    lib_fetchStudents(true);
+  }
+
+  function lib_fetchStudents(isFirstLoad) {
+    lib_unlockApproved = false;
+    lib_unlockRejected = false;
+    lib_updateUnlockButtonsUI();
+
+    document.getElementById('lib_studentList').innerHTML = '<p>Loading students...</p>';
+
+    fetch(API_URL + '?action=getAdminStudents&pin=' + encodeURIComponent(lib_savedPin) + '&centre=ALL&_t=' + Date.now())
+      .then(function(res) { return res.json(); })
+      .then(function(res) {
+        if (!res.success) {
+          alert(res.message);
+          return;
+        }
+        lib_allStudents = res.students || [];
+        lib_populateCentreDropdown();
+
+        if (isFirstLoad) {
+          document.getElementById('lib_loginDiv').style.display = 'none';
+          document.getElementById('lib_panelDiv').style.display = 'block';
+          document.getElementById('lib_activeVerifierBadge').innerText = 'Verifier: ' + lib_savedAdminName;
+        }
+        lib_renderStudents();
+      })
+      .catch(function() { alert('Network error. Please try again.'); });
+  }
+
+  function lib_toggleUnlockApproved() {
+    lib_unlockApproved = !lib_unlockApproved;
+    lib_updateUnlockButtonsUI();
+    lib_renderStudents();
+  }
+
+  function lib_toggleUnlockRejected() {
+    lib_unlockRejected = !lib_unlockRejected;
+    lib_updateUnlockButtonsUI();
+    lib_renderStudents();
+  }
+
+  function lib_updateUnlockButtonsUI() {
+    var btnApp = document.getElementById('lib_btnUnlockApp');
+    var btnRej = document.getElementById('lib_btnUnlockRej');
+    if (lib_unlockApproved) {
+      btnApp.innerText = '🔒 Lock Approved';
+      btnApp.classList.add('btn-unlocked');
+    } else {
+      btnApp.innerText = '🔓 Unlock Approved';
+      btnApp.classList.remove('btn-unlocked');
+    }
+    if (lib_unlockRejected) {
+      btnRej.innerText = '🔒 Lock Rejected';
+      btnRej.classList.add('btn-unlocked');
+    } else {
+      btnRej.innerText = '🔓 Unlock Rejected';
+      btnRej.classList.remove('btn-unlocked');
+    }
+  }
+
+  function lib_populateCentreDropdown() {
+    var sel = document.getElementById('lib_centreSelect');
+    var currentVal = sel.value || 'ALL';
+    var centreSet = {};
+
+    lib_allStudents.forEach(function(s) {
+      var c = String(s.centre || '').trim();
+      if (c && c !== 'Self / Online') {
+        centreSet[c] = true;
+      }
+    });
+
+    fetch(API_URL + '?action=getCentreList&_t=' + Date.now())
+      .then(function(res) { return res.json(); })
+      .then(function(names) {
+        if (Array.isArray(names)) {
+          names.forEach(function(n) {
+            var c = String(n || '').trim();
+            if (c) centreSet[c] = true;
+          });
+        }
+        lib_buildCentreOptions(sel, centreSet, currentVal);
+      })
+      .catch(function() {
+        lib_buildCentreOptions(sel, centreSet, currentVal);
+      });
+  }
+
+  function lib_buildCentreOptions(sel, centreSet, currentVal) {
+    sel.innerHTML = '<option value="ALL">All Centres & Self</option>' +
+                    '<option value="Self / Online">Self / Online Only</option>';
+
+    Object.keys(centreSet).sort().forEach(function(c) {
+      var opt = document.createElement('option');
+      opt.value = c;
+      opt.text = c;
+      sel.appendChild(opt);
+    });
+    sel.value = currentVal;
+  }
+
+  function lib_renderStudents() {
+    var selectedCentre = document.getElementById('lib_centreSelect').value.trim().toLowerCase();
+    var verifyFilter = document.getElementById('lib_verifyFilter').value;
+    var q = document.getElementById('lib_quickFilter').value.trim().toLowerCase();
+
+    var html = '';
+    var totalShown = 0;
+    var verCount = 0;
+    var unverCount = 0;
+    var appCount = 0;
+
+    lib_allStudents.forEach(function(s) {
+      var stuCentre = String(s.centre || '').trim().toLowerCase();
+      if (selectedCentre !== 'all' && stuCentre !== selectedCentre) {
+        return;
+      }
+
+      var isSelf = (stuCentre === 'self / online');
+      var isCentreVerified = isSelf || (String(s.centreStatus || '').trim().toLowerCase() === 'verified by centre');
+
+      if (verifyFilter === 'VERIFIED' && !isCentreVerified) return;
+      if (verifyFilter === 'UNVERIFIED' && isCentreVerified) return;
+
+      if (q && String(s.name).toLowerCase().indexOf(q) === -1 && String(s.regId).toLowerCase().indexOf(q) === -1) {
+        return;
+      }
+
+      totalShown++;
+      if (isCentreVerified) verCount++;
+      else unverCount++;
+
+      var isApproved = (s.libStatus === 'Approved');
+      var isRejected = (s.libStatus === 'Rejected');
+      if (isApproved) appCount++;
+
+      var isLocked = !isCentreVerified || (isApproved && !lib_unlockApproved) || (isRejected && !lib_unlockRejected);
+
+      var cardClass = isApproved ? 'approved' :
+                      (isRejected ? 'rejected' :
+                      (!isCentreVerified ? 'unverified' : ''));
+
+      var cBadge = isSelf
+        ? '<span class="badge b-ver">Mode: Self / Online</span>'
+        : (isCentreVerified
+            ? '<span class="badge b-ver">✔ Verified by Centre</span>'
+            : '<span class="badge b-pen">⏳ Not Verified by Centre</span>');
+
+      var lBadge = isApproved
+        ? '<span class="badge b-app">Library: Approved' + (!lib_unlockApproved ? ' (Locked)' : ' (Unlocked)') + '</span>'
+        : (isRejected
+            ? '<span class="badge b-rej">Library: Rejected' + (!lib_unlockRejected ? ' (Locked)' : ' (Unlocked)') + '</span>'
+            : '<span class="badge b-pen">Library: Pending</span>');
+
+      var verInfo = s.verifiedBy ? '<span class="ver-note">Action: ' + s.verifiedBy + '</span>' : '';
+
+      var disabledAttr = isLocked ? 'disabled' : '';
+      var checkedAttr = (isApproved && !lib_unlockApproved) ? 'checked' : '';
+
+      html += '<div class="card ' + cardClass + '">' +
+                '<div>' +
+                  '<b>' + s.name + '</b> (' + s.regId + ')<br>' +
+                  '<small>Father: ' + s.father + ' | Class: ' + s.studentClass + '<br>' +
+                  'Centre: <b>' + s.centre + '</b></small><br>' +
+                  cBadge + ' ' + lBadge +
+                  verInfo +
+                '</div>' +
+                '<input type="checkbox" class="lib-stu-chk" data-row="' + s.row + '" data-lib-stat="' + s.libStatus + '" ' + checkedAttr + ' ' + disabledAttr + ' onchange="lib_updateSelectedSummary()">' +
+              '</div>';
+    });
+
+    document.getElementById('lib_studentList').innerHTML = html || '<p>No students found for selected filter.</p>';
+    document.getElementById('lib_statsBar').innerHTML =
+      'Shown: ' + totalShown + ' | Verified: ' + verCount + ' | Not Verified: ' + unverCount +
+      '<br>Library Approved: ' + appCount + ' (₹' + (appCount * 60) + ')';
+  }
+
+  function lib_updateSelectedSummary() {
+    var checked = document.querySelectorAll('.lib-stu-chk:checked:not(:disabled)').length;
+    var base = document.getElementById('lib_statsBar').innerHTML.split('<br>Selected:')[0];
+    if (checked > 0) {
+      document.getElementById('lib_statsBar').innerHTML = base + '<br>Selected: ' + checked + ' (Fee: ₹' + (checked * 60) + ')';
+    } else {
+      document.getElementById('lib_statsBar').innerHTML = base;
+    }
+  }
+
+  function lib_selectAllEligible() {
+    var boxes = document.querySelectorAll('.lib-stu-chk:not(:disabled)');
+    boxes.forEach(function(cb) {
+      var st = cb.getAttribute('data-lib-stat');
+      if (st !== 'Approved' && st !== 'Rejected') {
+        cb.checked = true;
+      }
+    });
+    lib_updateSelectedSummary();
+  }
+
+  function lib_clearAllSelection() {
+    document.querySelectorAll('.lib-stu-chk:not(:disabled)').forEach(function(cb) {
+      cb.checked = false;
+    });
+    lib_updateSelectedSummary();
+  }
+
+  function lib_bulkUpdate(status) {
+    var selectedRows = [];
+    document.querySelectorAll('.lib-stu-chk:checked:not(:disabled)').forEach(function(cb) {
+      selectedRows.push(Number(cb.getAttribute('data-row')));
+    });
+
+    if (!selectedRows.length) {
+      alert('Please select at least one unlocked student.');
+      return;
+    }
+
+    if (!confirm('Mark ' + selectedRows.length + ' selected student(s) as "' + status + '" by ' + lib_savedAdminName + '?')) {
+      return;
+    }
+
+    fetch(API_URL + '?action=saveAdminStatus&pin=' + encodeURIComponent(lib_savedPin) + '&adminName=' + encodeURIComponent(lib_savedAdminName) + '&status=' + encodeURIComponent(status) + '&rows=' + encodeURIComponent(JSON.stringify(selectedRows)))
+      .then(function(res) { return res.json(); })
+      .then(function(res) {
+        alert(res.message);
+        if (res.success) lib_fetchStudents(false);
+      })
+      .catch(function() { alert('Error saving status.'); });
+  }
+</script>
+</body>
+</html>
