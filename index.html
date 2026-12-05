@@ -37,16 +37,71 @@
       color: #fde047;
     }
 
-    /* Highlighted Event & Organizer Strip below Heading */
+    /* Mobile-First Navigation Grid (Placed directly under Header) */
+    .tab-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #fff;
+      border-bottom: 2px solid #d0d7de;
+      border-radius: 0;
+      padding: 8px;
+      gap: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+    .tab-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 8px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+      font-size: 13px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: all 0.15s;
+      user-select: none;
+    }
+    .tab-btn.ext-link {
+      background: #f0fdf4;
+      border-color: #86efac;
+      color: #166534;
+    }
+    .tab-btn.active {
+      background: #1a237e;
+      color: #fff;
+      border-color: #1a237e;
+      box-shadow: 0 2px 5px rgba(26, 35, 126, 0.25);
+    }
+    .home-info-btn {
+      grid-column: span 2;
+      background: #fef3c7;
+      border: 1.5px solid #f59e0b;
+      color: #92400e;
+      padding: 8px;
+      font-size: 12.5px;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      text-align: center;
+      display: none;
+    }
+
+    /* Highlighted Event & Organizer Strip below Tabs */
     .event-highlight-card {
       background: linear-gradient(to bottom, #fffbeb, #fef3c7);
       border-left: 4px solid #d97706;
       border-right: 4px solid #d97706;
-      border-bottom: 2px solid #f59e0b;
+      border-bottom: 3px solid #f59e0b;
+      border-radius: 0 0 12px 12px;
       padding: 12px;
       font-size: 13px;
       color: #1e293b;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
     }
     .event-grid {
       display: grid;
@@ -159,64 +214,6 @@
       font-size: 12.5px;
       display: inline-block;
       letter-spacing: 0.2px;
-    }
-
-    /* Mobile-First Navigation Grid */
-    .tab-bar {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: #fff;
-      border-bottom: 2px solid #d0d7de;
-      border-radius: 0 0 12px 12px;
-      padding: 8px;
-      gap: 8px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    }
-    .tab-bar.has-open-tab {
-      border-radius: 0;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-    }
-    .tab-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 12px 8px;
-      border: 1.5px solid #cbd5e1;
-      background: #f8fafc;
-      color: #1e293b;
-      font-size: 13px;
-      font-weight: bold;
-      border-radius: 8px;
-      cursor: pointer;
-      text-align: center;
-      text-decoration: none;
-      transition: all 0.15s;
-      user-select: none;
-    }
-    .tab-btn.ext-link {
-      background: #f0fdf4;
-      border-color: #86efac;
-      color: #166534;
-    }
-    .tab-btn.active {
-      background: #1a237e;
-      color: #fff;
-      border-color: #1a237e;
-      box-shadow: 0 2px 5px rgba(26, 35, 126, 0.25);
-    }
-    .home-info-btn {
-      grid-column: span 2;
-      background: #fef3c7;
-      border: 1.5px solid #f59e0b;
-      color: #92400e;
-      padding: 8px;
-      font-size: 12.5px;
-      font-weight: bold;
-      border-radius: 6px;
-      cursor: pointer;
-      text-align: center;
-      display: none;
     }
 
     .tab-section {
@@ -492,7 +489,18 @@
     <p class="sub-org">Gyan Jyoti 18th Annual Quiz Competition 2027</p>
   </div>
 
-  <!-- HIGHLIGHTED EVENT & ORGANIZER INFO BOX (Hidden automatically when any tab is clicked) -->
+  <!-- MOBILE-FIRST NAVIGATION TABS (Placed at the top directly under Header) -->
+  <div id="mainTabBar" class="tab-bar">
+    <button id="homeInfoBtn" class="home-info-btn" onclick="showHomeInfo()">🏠 मुख्य सूचना एवं संपर्क सूत्र देखें / View Event Details</button>
+    <button class="tab-btn" onclick="openTab('tab-reg', this)">📝 Online Registration</button>
+    <a class="tab-btn ext-link" href="https://drive.google.com/drive/folders/1gurwatnShSi4k1qz76TlT9-sggK4maXy?usp=drive_link" target="_blank" rel="noopener">📚 Previous Questions ↗</a>
+    <button class="tab-btn" onclick="openTab('tab-stu', this)">🎓 Student Portal</button>
+    <button class="tab-btn" onclick="openTab('tab-cen', this)">🏫 Centre Verification</button>
+    <button class="tab-btn" onclick="openTab('tab-lib', this)">🔐 Library Verification</button>
+    <button class="tab-btn" onclick="openTab('tab-libreg', this)">🗂️ Registration by Library</button>
+  </div>
+
+  <!-- HIGHLIGHTED EVENT & ORGANIZER INFO BOX (Placed below Tabs; hidden when any tab is clicked) -->
   <div id="eventInfoBox" class="event-highlight-card">
     <div class="event-grid">
       <div class="ev-item">
@@ -558,17 +566,6 @@
       </div>
       <span class="social-handle">@gyanjyotipustakalay</span>
     </div>
-  </div>
-
-  <!-- MOBILE-FIRST NAVIGATION TABS (None active by default) -->
-  <div id="mainTabBar" class="tab-bar">
-    <button id="homeInfoBtn" class="home-info-btn" onclick="showHomeInfo()">🏠 मुख्य सूचना एवं संपर्क सूत्र देखें / View Event Details</button>
-    <button class="tab-btn" onclick="openTab('tab-reg', this)">📝 Online Registration</button>
-    <a class="tab-btn ext-link" href="https://drive.google.com/drive/folders/1gurwatnShSi4k1qz76TlT9-sggK4maXy?usp=drive_link" target="_blank" rel="noopener">📚 Previous Questions ↗</a>
-    <button class="tab-btn" onclick="openTab('tab-stu', this)">🎓 Student Portal</button>
-    <button class="tab-btn" onclick="openTab('tab-cen', this)">🏫 Centre Verification</button>
-    <button class="tab-btn" onclick="openTab('tab-lib', this)">🔐 Library Verification</button>
-    <button class="tab-btn" onclick="openTab('tab-libreg', this)">🗂️ Registration by Library</button>
   </div>
 
   <!-- ========================================== -->
@@ -1013,7 +1010,6 @@
   function openTab(tabId, btnEl) {
     document.getElementById('eventInfoBox').style.display = 'none';
     document.getElementById('homeInfoBtn').style.display = 'block';
-    document.getElementById('mainTabBar').classList.add('has-open-tab');
 
     var sections = document.querySelectorAll('.tab-section');
     for (var i = 0; i < sections.length; i++) sections[i].classList.remove('active');
@@ -1028,7 +1024,6 @@
   function showHomeInfo() {
     document.getElementById('eventInfoBox').style.display = 'block';
     document.getElementById('homeInfoBtn').style.display = 'none';
-    document.getElementById('mainTabBar').classList.remove('has-open-tab');
 
     var sections = document.querySelectorAll('.tab-section');
     for (var i = 0; i < sections.length; i++) sections[i].classList.remove('active');
@@ -1732,7 +1727,6 @@
             '<b>Status:</b> <span style="color:#15803d; font-weight:bold;">' + res.libNote + ' (₹60/-)</span></p>' +
           '</div>';
 
-        // Clear fields for next entry (keep Payment Centre selected for fast bulk entry)
         document.getElementById('libreg_name').value = '';
         document.getElementById('libreg_father').value = '';
         document.getElementById('libreg_mother').value = '';
