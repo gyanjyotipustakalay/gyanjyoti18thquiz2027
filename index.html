@@ -52,7 +52,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 7px;
-      margin-bottom: 9px;
+      margin-bottom: 8px;
     }
     @media (max-width: 480px) {
       .event-grid { grid-template-columns: 1fr; gap: 6px; }
@@ -73,6 +73,17 @@
       font-weight: bold;
       color: #0f172a;
       font-size: 13px;
+    }
+    .fee-note-strip {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 6px;
+      padding: 7px 10px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: #991b1b;
+      line-height: 1.45;
+      text-align: center;
     }
     .org-strip {
       background: #ffffff;
@@ -107,20 +118,47 @@
     }
     .social-strip {
       margin-top: 8px;
-      padding-top: 6px;
+      padding-top: 8px;
       border-top: 1px dashed #d97706;
-      text-align: center;
-      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
       font-weight: bold;
       color: #78350f;
     }
+    .social-icons-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .soc-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      color: #fff;
+      text-decoration: none;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      transition: transform 0.15s;
+    }
+    .soc-icon:hover { transform: scale(1.1); }
+    .soc-fb { background: #1877F2; }
+    .soc-ig { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+    .soc-yt { background: #FF0000; }
+    .soc-tg { background: #26A5E4; }
     .social-handle {
       background: #1a237e;
       color: #fff;
-      padding: 2px 7px;
-      border-radius: 4px;
-      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-size: 12.5px;
       display: inline-block;
+      letter-spacing: 0.2px;
     }
 
     /* Mobile-First Navigation Grid */
@@ -129,8 +167,13 @@
       grid-template-columns: 1fr 1fr;
       background: #fff;
       border-bottom: 2px solid #d0d7de;
+      border-radius: 0 0 12px 12px;
       padding: 8px;
       gap: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .tab-bar.has-open-tab {
+      border-radius: 0;
       box-shadow: 0 2px 6px rgba(0,0,0,0.06);
     }
     .tab-btn {
@@ -142,7 +185,7 @@
       border: 1.5px solid #cbd5e1;
       background: #f8fafc;
       color: #1e293b;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: bold;
       border-radius: 8px;
       cursor: pointer;
@@ -162,10 +205,18 @@
       border-color: #1a237e;
       box-shadow: 0 2px 5px rgba(26, 35, 126, 0.25);
     }
-    .tab-btn.full-span {
+    .home-info-btn {
       grid-column: span 2;
-      padding: 10px;
-      font-size: 13px;
+      background: #fef3c7;
+      border: 1.5px solid #f59e0b;
+      color: #92400e;
+      padding: 8px;
+      font-size: 12.5px;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      text-align: center;
+      display: none;
     }
 
     .tab-section {
@@ -426,6 +477,7 @@
     .b-pen { background: #fef3c7; color: #92400e; }
     .b-app { background: #166534; color: #fff; }
     .b-rej { background: #dc2626; color: #fff; }
+    .b-off { background: #ede9fe; color: #5b21b6; }
     .ver-note { display: block; font-size: 11px; color: #334155; margin-top: 4px; font-weight: bold; }
     .stats { background: #f1f5f9; padding: 10px; border-radius: 6px; font-size: 13px; font-weight: bold; color: #0f172a; margin-bottom: 8px; line-height: 1.5; }
     .active-user-bar { background: #e0e7ff; color: #1e3a8a; padding: 7px 10px; border-radius: 6px; font-size: 13px; font-weight: bold; margin-bottom: 10px; text-align: center; }
@@ -440,8 +492,8 @@
     <p class="sub-org">Gyan Jyoti 18th Annual Quiz Competition 2027</p>
   </div>
 
-  <!-- HIGHLIGHTED EVENT & ORGANIZER INFO BOX -->
-  <div class="event-highlight-card">
+  <!-- HIGHLIGHTED EVENT & ORGANIZER INFO BOX (Hidden automatically when any tab is clicked) -->
+  <div id="eventInfoBox" class="event-highlight-card">
     <div class="event-grid">
       <div class="ev-item">
         <b>📅 प्रतियोगिता तिथि (Exam Date)</b>
@@ -459,6 +511,18 @@
         <b>⏰ परीक्षा प्रारंभ (Exam Start)</b>
         <span>09:30 AM</span>
       </div>
+      <div class="ev-item">
+        <b>💰 पंजीकरण शुल्क (Registration Fee)</b>
+        <span>₹50/-</span>
+      </div>
+      <div class="ev-item">
+        <b>🗓️ आवेदन की तिथि (Application Dates)</b>
+        <span>10 दिसम्बर से 31 दिसम्बर 2026 तक</span>
+      </div>
+    </div>
+
+    <div class="fee-note-strip">
+      <b>नोट (Note):</b> ऑनलाइन फॉर्म भरकर नकद (Cash) या ऑनलाइन भुगतान दोनों के लिए शुल्क <b>₹50/-</b> ही है, जबकि ऑफ़लाइन (कागज़) फॉर्म भरने पर शुल्क <b>₹60/-</b> है।
     </div>
 
     <div class="org-strip">
@@ -473,23 +537,44 @@
     </div>
 
     <div class="social-strip">
-      Follow Us On: <span class="social-handle">@gyanjyotipustakalay</span> (Facebook, Instagram, YouTube, Telegram)
+      <span>Follow Us On:</span>
+      <div class="social-icons-row">
+        <!-- Facebook -->
+        <a class="soc-icon soc-fb" href="https://www.facebook.com/gyanjyotipustakalay" target="_blank" rel="noopener" title="Facebook">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+        </a>
+        <!-- Instagram -->
+        <a class="soc-icon soc-ig" href="https://www.instagram.com/gyanjyotipustakalay" target="_blank" rel="noopener" title="Instagram">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <!-- YouTube -->
+        <a class="soc-icon soc-yt" href="https://www.youtube.com/@gyanjyotipustakalay" target="_blank" rel="noopener" title="YouTube">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+        <!-- Telegram -->
+        <a class="soc-icon soc-tg" href="https://t.me/gyanjyotipustakalay" target="_blank" rel="noopener" title="Telegram">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        </a>
+      </div>
+      <span class="social-handle">@gyanjyotipustakalay</span>
     </div>
   </div>
 
-  <!-- MOBILE-FIRST NAVIGATION TABS -->
-  <div class="tab-bar">
-    <button class="tab-btn active" onclick="openTab('tab-reg', this)">📝 Online Registration</button>
+  <!-- MOBILE-FIRST NAVIGATION TABS (None active by default) -->
+  <div id="mainTabBar" class="tab-bar">
+    <button id="homeInfoBtn" class="home-info-btn" onclick="showHomeInfo()">🏠 मुख्य सूचना एवं संपर्क सूत्र देखें / View Event Details</button>
+    <button class="tab-btn" onclick="openTab('tab-reg', this)">📝 Online Registration</button>
     <a class="tab-btn ext-link" href="https://drive.google.com/drive/folders/1gurwatnShSi4k1qz76TlT9-sggK4maXy?usp=drive_link" target="_blank" rel="noopener">📚 Previous Questions ↗</a>
     <button class="tab-btn" onclick="openTab('tab-stu', this)">🎓 Student Portal</button>
     <button class="tab-btn" onclick="openTab('tab-cen', this)">🏫 Centre Verification</button>
-    <button class="tab-btn full-span" onclick="openTab('tab-lib', this)">🔐 Library Admin Verification</button>
+    <button class="tab-btn" onclick="openTab('tab-lib', this)">🔐 Library Verification</button>
+    <button class="tab-btn" onclick="openTab('tab-libreg', this)">🗂️ Registration by Library</button>
   </div>
 
   <!-- ========================================== -->
   <!-- TAB 1: GOVERNMENT EXAM REGISTRATION FORM   -->
   <!-- ========================================== -->
-  <div id="tab-reg" class="tab-section active">
+  <div id="tab-reg" class="tab-section">
     <h3 class="sec-title">Online Application Form (Quiz 2027)</h3>
 
     <!-- STEP 0: MANDATORY INSTRUCTIONS SCREEN -->
@@ -506,10 +591,10 @@
             <span class="inst-en">Candidates must enter their Name, Father's Name, Mother's Name, and Date of Birth (DOB) accurately as per their school records. The exact same details will be printed on your Admit Card and Certificate.</span>
           </li>
           <li>
-            <b>पंजीकरण शुल्क एवं भुगतान प्रक्रिया (Registration Fee &amp; Payment Process - ₹50/-):</b> आवेदन शुल्क <b>₹50/-</b> निर्धारित है, जिसका भुगतान निम्नलिखित दो माध्यमों में से किसी एक द्वारा किया जा सकता है:
+            <b>पंजीकरण शुल्क एवं भुगतान प्रक्रिया (Registration Fee &amp; Payment Process - ₹50/-):</b> ऑनलाइन आवेदन करने पर आवेदन शुल्क <b>₹50/-</b> निर्धारित है (चाहे आप नकद भुगतान करें या ऑनलाइन UPI), जिसका भुगतान निम्नलिखित दो माध्यमों में से किसी एक द्वारा किया जा सकता है:
             <br>• <b>ऑफ़लाइन भुगतान (Offline Payment):</b> आवेदन पत्र में अपना निकटतम <b>Payment Centre</b> चुनें तथा वहाँ <b>₹50/-</b> नकद (Cash) जमा कर रसीद प्राप्त करें एवं केंद्र से अपना भुगतान सत्यापित (Verify) करवा लें।
             <br>• <b>ऑनलाइन भुगतान (Online Payment):</b> दिए गए <b>UPI ID</b> पर <b>₹50/-</b> का भुगतान करें तथा 12-अंकों का <b>UTR / UPI Reference Number</b> आवेदन पत्र में अनिवार्य रूप से दर्ज करें।
-            <span class="inst-en">The application fee is ₹50/-, which can be paid through either mode: Offline Payment (select your nearest Payment Centre, pay ₹50/- cash to collect your receipt, and get your payment verified by the centre) or Online Payment (pay ₹50/- to the provided UPI ID and enter the 12-digit UTR / UPI Reference Number).</span>
+            <span class="inst-en">For online registration, the application fee is ₹50/- for both modes: Offline Payment (select your nearest Payment Centre, pay ₹50/- cash to collect your receipt, and get your payment verified by the centre) or Online Payment (pay ₹50/- to the provided UPI ID and enter the 12-digit UTR / UPI Reference Number).</span>
           </li>
           <li>
             <b>विशिष्ट पंजीकरण संख्या एवं रसीद (Unique Registration ID &amp; Receipt):</b> आवेदन सबमिट करते ही स्क्रीन पर (तथा पंजीकृत ईमेल पर) आपका <b>Unique Registration ID (GJQ27-xxxx)</b> प्रदर्शित होगा। ऑफ़लाइन भुगतान की स्थिति में इस Registration ID के माध्यम से <b>Payment Centre</b> पर नकद राशि जमा कर रसीद अवश्य प्राप्त करें। इसी रसीद के आधार पर प्रतियोगिता के दिन आपको प्रवेश पत्र (Admit Card) प्रदान किया जाएगा।
@@ -768,6 +853,105 @@
       <div id="lib_studentList"></div>
     </div>
   </div>
+
+  <!-- ========================================== -->
+  <!-- TAB 5: REGISTRATION BY LIBRARY (OFFLINE ₹60)-->
+  <!-- ========================================== -->
+  <div id="tab-libreg" class="tab-section">
+    <h3 class="sec-title">Offline Form Entry (Registration by Library)</h3>
+
+    <!-- Admin Login Screen -->
+    <div id="libreg_loginDiv">
+      <div class="info-banner">
+        <b>Library Admin Offline Entry (₹60/-):</b><br>
+        ऑफ़लाइन प्राप्त फॉर्म को दर्ज करने के लिए अपना <b>Admin Name</b> और <b>6-Digit Library PIN</b> डालें। सबमिट करते ही पेमेंट स्वतः वेरिफाइड हो जाएगा।
+      </div>
+      <input type="text" id="libreg_adminName" placeholder="Enter Admin Name">
+      <input type="password" id="libreg_adminPin" maxlength="6" inputmode="numeric" placeholder="Enter 6-Digit Library PIN">
+      <button class="action-btn" id="libreg_loginBtn" style="background:#1a237e;" onclick="libreg_login()">Open Offline Entry Form</button>
+    </div>
+
+    <!-- Direct Offline Form for Library Admin -->
+    <div id="libreg_formDiv" style="display:none;">
+      <div class="active-user-bar" id="libreg_activeAdminBadge"></div>
+
+      <div class="info-banner" style="background:#f5f3ff; border-color:#7c3aed; color:#4c1d95;">
+        <b>Offline Form Fee: ₹60/- (Auto-Verified by Library Admin)</b>
+      </div>
+
+      <label>Select Payment Centre (जहाँ से ऑफ़लाइन फॉर्म प्राप्त हुआ) <span class="req">*</span></label>
+      <select id="libreg_centreSelect">
+        <option value="">-- Loading Centres... --</option>
+      </select>
+
+      <div class="form-grid-2">
+        <div>
+          <label>Candidate's Full Name <span class="req">*</span></label>
+          <input type="text" id="libreg_name" placeholder="IN CAPITAL LETTERS" oninput="this.value=this.value.toUpperCase()">
+        </div>
+        <div>
+          <label>Father's Name <span class="req">*</span></label>
+          <input type="text" id="libreg_father" placeholder="FATHER'S FULL NAME" oninput="this.value=this.value.toUpperCase()">
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div>
+          <label>Mother's Name <span class="req">*</span></label>
+          <input type="text" id="libreg_mother" placeholder="MOTHER'S FULL NAME" oninput="this.value=this.value.toUpperCase()">
+        </div>
+        <div>
+          <label>Date of Birth (DOB) <span class="req">*</span></label>
+          <input type="date" id="libreg_dob">
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div>
+          <label>Gender <span class="req">*</span></label>
+          <select id="libreg_gender">
+            <option value="">-- Select Gender --</option>
+            <option value="MALE">MALE</option>
+            <option value="FEMALE">FEMALE</option>
+          </select>
+        </div>
+        <div>
+          <label>Class <span class="req">*</span></label>
+          <select id="libreg_class">
+            <option value="">-- Select Class --</option>
+            <option value="FIVE">FIVE</option>
+            <option value="SIX">SIX</option>
+            <option value="SEVEN">SEVEN</option>
+            <option value="EIGHT">EIGHT</option>
+            <option value="NINE">NINE</option>
+            <option value="TEN">TEN</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div>
+          <label>WhatsApp / Mobile Number <span class="req">*</span></label>
+          <input type="tel" id="libreg_mobile" maxlength="10" inputmode="numeric" placeholder="10-Digit Mobile No." oninput="this.value=this.value.replace(/\D/g,'')">
+        </div>
+        <div>
+          <label>Email ID (Optional)</label>
+          <input type="email" id="libreg_email" placeholder="example@gmail.com">
+        </div>
+      </div>
+
+      <label>Name of School / Institute <span class="req">*</span></label>
+      <input type="text" id="libreg_school" placeholder="SCHOOL OR COACHING NAME" oninput="this.value=this.value.toUpperCase()">
+
+      <label>Full Address (Village / Post / Block) <span class="req">*</span></label>
+      <input type="text" id="libreg_address" placeholder="VILLAGE, POST, BLOCK, DISTRICT" oninput="this.value=this.value.toUpperCase()">
+
+      <button class="action-btn btn-success" id="libreg_submitBtn" onclick="libreg_submitOffline()">✔ Submit &amp; Auto-Verify (₹60/-)</button>
+
+      <!-- Result Box after Submission -->
+      <div id="libreg_resultBox" style="display:none; margin-top:12px;"></div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -785,7 +969,7 @@
         if (!Array.isArray(names)) return;
         SHARED_CENTRE_LIST = names;
 
-        // 1. Update Registration Form Dropdown
+        // 1. Online Registration Dropdown
         var regSel = document.getElementById('reg_centreSelect');
         regSel.innerHTML = '<option value="">-- Select Payment Centre --</option>';
         names.forEach(function(n) {
@@ -795,7 +979,7 @@
           regSel.appendChild(opt);
         });
 
-        // 2. Update Centre Verification Dropdown
+        // 2. Centre Verification Dropdown
         var cenSel = document.getElementById('cen_centreName');
         cenSel.innerHTML = '<option value="">-- Select Payment Centre --</option>';
         names.forEach(function(n) {
@@ -804,28 +988,57 @@
           opt.text = n;
           cenSel.appendChild(opt);
         });
+
+        // 3. Registration by Library Dropdown
+        var libRegSel = document.getElementById('libreg_centreSelect');
+        libRegSel.innerHTML = '<option value="">-- Select Payment Centre --</option>';
+        names.forEach(function(n) {
+          var opt = document.createElement('option');
+          opt.value = n;
+          opt.text = n;
+          libRegSel.appendChild(opt);
+        });
       })
       .catch(function() {
         document.getElementById('reg_centreSelect').innerHTML = '<option value="">-- Failed to load (Refresh page) --</option>';
         document.getElementById('cen_centreName').innerHTML = '<option value="">-- Failed to load (Refresh page) --</option>';
+        document.getElementById('libreg_centreSelect').innerHTML = '<option value="">-- Failed to load (Refresh page) --</option>';
       });
   }
   syncAllCentreDropdowns();
 
   // ==========================================
-  // TAB SWITCHER
+  // TAB SWITCHER & HOME INFO TOGGLE
   // ==========================================
   function openTab(tabId, btnEl) {
+    document.getElementById('eventInfoBox').style.display = 'none';
+    document.getElementById('homeInfoBtn').style.display = 'block';
+    document.getElementById('mainTabBar').classList.add('has-open-tab');
+
     var sections = document.querySelectorAll('.tab-section');
     for (var i = 0; i < sections.length; i++) sections[i].classList.remove('active');
     var buttons = document.querySelectorAll('.tab-btn');
     for (var j = 0; j < buttons.length; j++) buttons[j].classList.remove('active');
+
     document.getElementById(tabId).classList.add('active');
     btnEl.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function showHomeInfo() {
+    document.getElementById('eventInfoBox').style.display = 'block';
+    document.getElementById('homeInfoBtn').style.display = 'none';
+    document.getElementById('mainTabBar').classList.remove('has-open-tab');
+
+    var sections = document.querySelectorAll('.tab-section');
+    for (var i = 0; i < sections.length; i++) sections[i].classList.remove('active');
+    var buttons = document.querySelectorAll('.tab-btn');
+    for (var j = 0; j < buttons.length; j++) buttons[j].classList.remove('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   // ==========================================
-  // 0. GOVERNMENT-STYLE REGISTRATION FORM LOGIC
+  // 0. ONLINE REGISTRATION FORM LOGIC (₹50)
   // ==========================================
   function reg_startApplication() {
     if (!document.getElementById('reg_readInst').checked) {
@@ -919,6 +1132,7 @@
 
     var dobRaw = document.getElementById('reg_dob').value.split('-');
     var dobDisp = dobRaw[2] + '/' + dobRaw[1] + '/' + dobRaw[0];
+    var modeWithFee = mode + ' (₹50/-)';
 
     var rows = [
       ['Candidate Name', document.getElementById('reg_name').value.trim()],
@@ -929,7 +1143,7 @@
       ['Mobile / Email', document.getElementById('reg_mobile').value.trim() + ' / ' + (document.getElementById('reg_email').value.trim() || 'Not Provided')],
       ['School / Institute', document.getElementById('reg_school').value.trim()],
       ['Full Address', document.getElementById('reg_address').value.trim()],
-      ['Payment Mode', mode],
+      ['Payment Mode', modeWithFee],
       [mode === 'ONLINE / UPI' ? 'UTR / UPI Ref No.' : 'Payment Centre', mode === 'ONLINE / UPI' ? utr : centre]
     ];
 
@@ -987,7 +1201,7 @@
         }
 
         var paymentInstruction = (res.mode === 'ONLINE / UPI')
-          ? 'आपका ऑनलाइन भुगतान विवरण दर्ज कर लिया गया है। लाइब्रेरी द्वारा UTR सत्यापित (Verify) होने के पश्चात आपका आवेदन स्वीकृत कर दिया जाएगा।<br><span style="font-size:12.5px; color:#475569;">Your online payment details have been recorded. Your application will be approved after UTR verification by the Library.</span>'
+          ? 'आपका ऑनलाइन भुगतान (₹50) विवरण दर्ज कर लिया गया है। लाइब्रेरी द्वारा UTR सत्यापित (Verify) होने के पश्चात आपका आवेदन स्वीकृत कर दिया जाएगा।<br><span style="font-size:12.5px; color:#475569;">Your online payment (₹50) details have been recorded. Your application will be approved after UTR verification by the Library.</span>'
           : 'कृपया अपने चुने हुए <b>Payment Centre</b> पर <b>₹50</b> नकद जमा कर रसीद प्राप्त करें तथा केंद्र से अपना <b>Payment Verify</b> करवा लें।<br><span style="font-size:12.5px; color:#475569;">Please deposit <b>₹50</b> cash at your selected <b>Payment Centre</b>, collect the official receipt, and get your payment verified by the centre.</span>';
 
         document.getElementById('reg_step3').style.display = 'none';
@@ -1150,6 +1364,7 @@
   function cen_renderList() {
     var html = '';
     var verifiedCount = 0;
+    var totalFee = 0;
 
     if (cen_studentData.length === 0) {
       document.getElementById('cen_studentList').innerHTML = '<p style="text-align:center; color:#666; padding:15px;">No students registered under this Payment Centre yet.</p>';
@@ -1163,17 +1378,21 @@
       var isApproved = (libStat === 'approved');
       var isRejected = (libStat === 'rejected');
       var isCentreVerified = (centreStat === 'verified by centre');
+      var stuFee = Number(s.fee || 50);
 
       var isChecked = isApproved || (!isRejected && isCentreVerified);
-      if (isChecked) verifiedCount++;
+      if (isChecked) {
+        verifiedCount++;
+        totalFee += stuFee;
+      }
 
       var isLocked = isApproved || isRejected || (s.savedVerified && !cen_unlockVerified);
       var cardClass = isApproved ? 'locked-app' : (isRejected ? 'locked-rej' : (s.savedVerified ? 'centre-ver' : ''));
 
       var statusNote = '';
-      if (isApproved) statusNote = '<br><span class="txt-app">Library Approved (Locked)</span>';
+      if (isApproved) statusNote = '<br><span class="txt-app">Library Approved (Locked • ₹' + stuFee + ')</span>';
       else if (isRejected) statusNote = '<br><span class="txt-rej">Library Rejected (Locked)</span>';
-      else if (s.savedVerified) statusNote = '<br><span class="txt-cver">✔ Verified by Centre' + (!cen_unlockVerified ? ' (Locked)' : ' (Unlocked)') + '</span>';
+      else if (s.savedVerified) statusNote = '<br><span class="txt-cver">✔ Verified by Centre (₹' + stuFee + ')' + (!cen_unlockVerified ? ' (Locked)' : ' (Unlocked)') + '</span>';
 
       html += '<div class="card ' + cardClass + '">' +
                 '<div><b>' + s.name + '</b> (' + s.regId + ')<br>' +
@@ -1183,7 +1402,7 @@
     });
 
     document.getElementById('cen_studentList').innerHTML = html;
-    document.getElementById('cen_summaryText').innerText = 'Total Verified: ' + verifiedCount + ' | Total Fee: ₹' + (verifiedCount * 50);
+    document.getElementById('cen_summaryText').innerText = 'Total Verified: ' + verifiedCount + ' | Total Fee: ₹' + totalFee;
   }
 
   function cen_toggleCheck(idx, val) {
@@ -1312,13 +1531,16 @@
     var q = document.getElementById('lib_quickFilter').value.trim().toLowerCase();
 
     var html = '';
-    var totalShown = 0, verCount = 0, unverCount = 0, appCount = 0;
+    var totalShown = 0, verCount = 0, unverCount = 0;
+    var appOnlineCount = 0, appOfflineCount = 0;
 
     lib_allStudents.forEach(function(s) {
       var stuCentre = String(s.centre || '').trim().toLowerCase();
       if (selectedCentre !== 'all' && stuCentre !== selectedCentre) return;
 
       var isSelf = (stuCentre === 'self / online');
+      var isOfflineForm = Boolean(s.isOfflineForm);
+      var stuFee = Number(s.fee || (isOfflineForm ? 60 : 50));
       var isCentreVerified = isSelf || (String(s.centreStatus || '').trim().toLowerCase() === 'verified by centre');
 
       if (verifyFilter === 'VERIFIED' && !isCentreVerified) return;
@@ -1330,14 +1552,19 @@
 
       var isApproved = (s.libStatus === 'Approved');
       var isRejected = (s.libStatus === 'Rejected');
-      if (isApproved) appCount++;
+      if (isApproved) {
+        if (isOfflineForm) appOfflineCount++;
+        else appOnlineCount++;
+      }
 
       var isLocked = !isCentreVerified || (isApproved && !lib_unlockApproved) || (isRejected && !lib_unlockRejected);
       var cardClass = isApproved ? 'approved' : (isRejected ? 'rejected' : (!isCentreVerified ? 'unverified' : ''));
 
-      var cBadge = isSelf
-        ? '<span class="badge b-ver">Mode: Self / Online' + (s.utr ? ' (UTR: ' + s.utr + ')' : '') + '</span>'
-        : (isCentreVerified ? '<span class="badge b-ver">✔ Verified by Centre</span>' : '<span class="badge b-pen">⏳ Not Verified by Centre</span>');
+      var formBadge = isOfflineForm
+        ? '<span class="badge b-off">Offline Form (₹60)</span> '
+        : (isSelf
+            ? '<span class="badge b-ver">Online/UPI (₹50)' + (s.utr ? ' • UTR: ' + s.utr : '') + '</span> '
+            : (isCentreVerified ? '<span class="badge b-ver">✔ Centre Verified (₹50)</span> ' : '<span class="badge b-pen">⏳ Centre Pending (₹50)</span> '));
 
       var lBadge = isApproved
         ? '<span class="badge b-app">Library: Approved' + (!lib_unlockApproved ? ' (Locked)' : ' (Unlocked)') + '</span>'
@@ -1350,21 +1577,28 @@
       html += '<div class="card ' + cardClass + '">' +
                 '<div><b>' + s.name + '</b> (' + s.regId + ')<br>' +
                 '<small>Father: ' + s.father + ' | Class: ' + s.studentClass + '<br>Payment Centre: <b>' + s.centre + '</b></small><br>' +
-                cBadge + ' ' + lBadge + verInfo + '</div>' +
-                '<input type="checkbox" class="lib-stu-chk" data-row="' + s.row + '" data-lib-stat="' + s.libStatus + '" ' + checkedAttr + ' ' + disabledAttr + ' onchange="lib_updateSelectedSummary()">' +
+                formBadge + lBadge + verInfo + '</div>' +
+                '<input type="checkbox" class="lib-stu-chk" data-row="' + s.row + '" data-lib-stat="' + s.libStatus + '" data-fee="' + stuFee + '" ' + checkedAttr + ' ' + disabledAttr + ' onchange="lib_updateSelectedSummary()">' +
               '</div>';
     });
+
+    var totalAppCount = appOnlineCount + appOfflineCount;
+    var totalAppFee = (appOnlineCount * 50) + (appOfflineCount * 60);
 
     document.getElementById('lib_studentList').innerHTML = html || '<p>No students found for selected filter.</p>';
     document.getElementById('lib_statsBar').innerHTML =
       'Shown: ' + totalShown + ' | Verified: ' + verCount + ' | Not Verified: ' + unverCount +
-      '<br>Library Approved: ' + appCount + ' (₹' + (appCount * 50) + ')';
+      '<br>Approved Online Form (₹50): ' + appOnlineCount + ' (₹' + (appOnlineCount * 50) + ') | Offline Form (₹60): ' + appOfflineCount + ' (₹' + (appOfflineCount * 60) + ')' +
+      '<br>Total Library Approved: ' + totalAppCount + ' | Grand Fee: ₹' + totalAppFee;
   }
 
   function lib_updateSelectedSummary() {
-    var checked = document.querySelectorAll('.lib-stu-chk:checked:not(:disabled)').length;
+    var checkedBoxes = document.querySelectorAll('.lib-stu-chk:checked:not(:disabled)');
+    var checked = checkedBoxes.length;
+    var selFee = 0;
+    checkedBoxes.forEach(function(cb) { selFee += Number(cb.getAttribute('data-fee') || 50); });
     var base = document.getElementById('lib_statsBar').innerHTML.split('<br>Selected:')[0];
-    document.getElementById('lib_statsBar').innerHTML = checked > 0 ? base + '<br>Selected: ' + checked + ' (Fee: ₹' + (checked * 50) + ')' : base;
+    document.getElementById('lib_statsBar').innerHTML = checked > 0 ? base + '<br>Selected: ' + checked + ' (Fee: ₹' + selFee + ')' : base;
   }
 
   function lib_selectAllEligible() {
@@ -1395,6 +1629,126 @@
         if (res.success) lib_fetchStudents(false);
       })
       .catch(function() { alert('Error saving status.'); });
+  }
+
+  // ==========================================
+  // 4. REGISTRATION BY LIBRARY (OFFLINE ₹60)
+  // ==========================================
+  var libreg_adminNameSaved = "";
+  var libreg_adminPinSaved = "";
+
+  function libreg_login() {
+    var name = document.getElementById('libreg_adminName').value.trim();
+    var pin = document.getElementById('libreg_adminPin').value.trim();
+    if (name.length < 3) { alert('Please enter Admin Name.'); return; }
+    if (!/^\d{6}$/.test(pin)) { alert('Please enter a valid 6-digit Library PIN.'); return; }
+
+    var btn = document.getElementById('libreg_loginBtn');
+    btn.disabled = true;
+    btn.innerText = 'Verifying PIN...';
+
+    fetch(API_URL + '?action=verifyLibraryPin&pin=' + encodeURIComponent(pin) + '&_t=' + Date.now())
+      .then(function(res) { return res.json(); })
+      .then(function(res) {
+        btn.disabled = false;
+        btn.innerText = 'Open Offline Entry Form';
+        if (!res.success) { alert(res.message); return; }
+
+        libreg_adminNameSaved = name;
+        libreg_adminPinSaved = pin;
+        document.getElementById('libreg_loginDiv').style.display = 'none';
+        document.getElementById('libreg_formDiv').style.display = 'block';
+        document.getElementById('libreg_activeAdminBadge').innerText = 'Admin: ' + libreg_adminNameSaved + ' (Offline Entry Mode - ₹60)';
+      })
+      .catch(function() {
+        btn.disabled = false;
+        btn.innerText = 'Open Offline Entry Form';
+        alert('Network error. Please try again.');
+      });
+  }
+
+  function libreg_submitOffline() {
+    var centre = document.getElementById('libreg_centreSelect').value;
+    var name = document.getElementById('libreg_name').value.trim();
+    var father = document.getElementById('libreg_father').value.trim();
+    var mother = document.getElementById('libreg_mother').value.trim();
+    var dob = document.getElementById('libreg_dob').value;
+    var gender = document.getElementById('libreg_gender').value;
+    var sClass = document.getElementById('libreg_class').value;
+    var mobile = document.getElementById('libreg_mobile').value.trim();
+    var email = document.getElementById('libreg_email').value.trim();
+    var school = document.getElementById('libreg_school').value.trim();
+    var address = document.getElementById('libreg_address').value.trim();
+
+    if (!centre) { alert('Please select Payment Centre.'); return; }
+    if (!name || !father || !mother || !dob || !gender || !sClass || !school || !address) {
+      alert('Please fill all mandatory (*) fields.');
+      return;
+    }
+    if (!/^\d{10}$/.test(mobile)) {
+      alert('Please enter a valid 10-digit WhatsApp / Mobile Number.');
+      return;
+    }
+
+    var payload = {
+      centre: centre,
+      name: name,
+      father: father,
+      mother: mother,
+      dob: dob,
+      gender: gender,
+      studentClass: sClass,
+      mobile: mobile,
+      email: email,
+      school: school,
+      address: address
+    };
+
+    var subBtn = document.getElementById('libreg_submitBtn');
+    subBtn.disabled = true;
+    subBtn.innerText = 'Submitting & Verifying...';
+
+    fetch(API_URL + '?action=registerOfflineByLibrary&pin=' + encodeURIComponent(libreg_adminPinSaved) +
+          '&adminName=' + encodeURIComponent(libreg_adminNameSaved) +
+          '&data=' + encodeURIComponent(JSON.stringify(payload)))
+      .then(function(res) { return res.json(); })
+      .then(function(res) {
+        subBtn.disabled = false;
+        subBtn.innerText = '✔ Submit & Auto-Verify (₹60/-)';
+
+        if (!res.success) {
+          alert(res.message);
+          return;
+        }
+
+        var resBox = document.getElementById('libreg_resultBox');
+        resBox.style.display = 'block';
+        resBox.innerHTML =
+          '<div class="receipt-card">' +
+            '<h4 style="color:#166534; margin:0 0 4px 0;">✔ Offline Form Saved &amp; Verified!</h4>' +
+            '<div class="reg-id-highlight">' + res.regId + '</div>' +
+            '<p style="margin:4px 0; font-size:13.5px;"><b>Name:</b> ' + res.name + ' | <b>Class:</b> ' + res.studentClass + '<br>' +
+            '<b>Payment Centre:</b> ' + res.centre + '<br>' +
+            '<b>Status:</b> <span style="color:#15803d; font-weight:bold;">' + res.libNote + ' (₹60/-)</span></p>' +
+          '</div>';
+
+        // Clear fields for next entry (keep Payment Centre selected for fast bulk entry)
+        document.getElementById('libreg_name').value = '';
+        document.getElementById('libreg_father').value = '';
+        document.getElementById('libreg_mother').value = '';
+        document.getElementById('libreg_dob').value = '';
+        document.getElementById('libreg_gender').value = '';
+        document.getElementById('libreg_class').value = '';
+        document.getElementById('libreg_mobile').value = '';
+        document.getElementById('libreg_email').value = '';
+        document.getElementById('libreg_school').value = '';
+        document.getElementById('libreg_address').value = '';
+      })
+      .catch(function() {
+        subBtn.disabled = false;
+        subBtn.innerText = '✔ Submit & Auto-Verify (₹60/-)';
+        alert('Network error while submitting offline entry.');
+      });
   }
 </script>
 </body>
