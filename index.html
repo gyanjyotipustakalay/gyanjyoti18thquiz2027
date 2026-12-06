@@ -499,9 +499,9 @@
     <p class="sub-org">Gyan Jyoti 18th Annual Quiz Competition 2027</p>
   </div>
 
-  <!-- BACK TO MAIN PAGE BUTTON (Hidden on home screen; shown when any tab is clicked) -->
+  <!-- BACK TO MAIN PAGE BUTTON (Directly returns to Home Screen) -->
   <div id="backHomeBar" class="back-home-bar hidden">
-    <button class="home-info-btn" onclick="goBackOneStep()">🏠 मुख्य पेज पर वापस जाएं / Back to Main Page</button>
+    <button class="home-info-btn" onclick="showHomeInfo(false)">🏠 मुख्य पेज पर वापस जाएं / Back to Main Page</button>
   </div>
 
   <!-- MOBILE-FIRST NAVIGATION TABS (Hidden when a tab is opened; restored on Back to Main Page) -->
@@ -975,7 +975,6 @@
   // ==========================================
   var isHandlingPopState = false;
 
-  // Set initial home state in browser history so back button stays inside the portal
   if (window.history && window.history.replaceState) {
     window.history.replaceState({ view: 'home' }, '', window.location.pathname + window.location.search);
   }
@@ -1085,7 +1084,7 @@
   syncAllCentreDropdowns();
 
   // ==========================================
-  // TAB SWITCHER & HOME INFO TOGGLE
+  // TAB SWITCHER & DIRECT HOME BUTTON
   // ==========================================
   function openTab(tabId, btnEl, skipHistory) {
     document.getElementById('mainTabBar').classList.add('hidden');
