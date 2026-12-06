@@ -13,6 +13,9 @@
       padding: 10px;
       color: #1e293b;
     }
+    .hidden {
+      display: none !important;
+    }
     .master-container {
       max-width: 620px;
       margin: 0 auto;
@@ -35,6 +38,26 @@
       font-size: 13px;
       font-weight: 600;
       color: #fde047;
+    }
+
+    /* Back to Main Page Bar (Shown only when a tab is open) */
+    .back-home-bar {
+      background: #fff;
+      padding: 8px 10px;
+      border-bottom: 2px solid #cbd5e1;
+    }
+    .home-info-btn {
+      width: 100%;
+      background: #fef3c7;
+      border: 1.5px solid #f59e0b;
+      color: #92400e;
+      padding: 9px 10px;
+      font-size: 13px;
+      font-weight: bold;
+      border-radius: 7px;
+      cursor: pointer;
+      text-align: center;
+      display: block;
     }
 
     /* Mobile-First Navigation Grid (Placed directly under Header) */
@@ -76,19 +99,6 @@
       color: #fff;
       border-color: #1a237e;
       box-shadow: 0 2px 5px rgba(26, 35, 126, 0.25);
-    }
-    .home-info-btn {
-      grid-column: span 2;
-      background: #fef3c7;
-      border: 1.5px solid #f59e0b;
-      color: #92400e;
-      padding: 8px;
-      font-size: 12.5px;
-      font-weight: bold;
-      border-radius: 6px;
-      cursor: pointer;
-      text-align: center;
-      display: none;
     }
 
     /* Highlighted Event & Organizer Strip below Tabs */
@@ -489,9 +499,13 @@
     <p class="sub-org">Gyan Jyoti 18th Annual Quiz Competition 2027</p>
   </div>
 
-  <!-- MOBILE-FIRST NAVIGATION TABS (Placed at the top directly under Header) -->
+  <!-- BACK TO MAIN PAGE BUTTON (Hidden on home screen; shown when any tab is clicked) -->
+  <div id="backHomeBar" class="back-home-bar hidden">
+    <button class="home-info-btn" onclick="showHomeInfo()">🏠 मुख्य पेज पर वापस जाएं / Back to Main Page</button>
+  </div>
+
+  <!-- MOBILE-FIRST NAVIGATION TABS (Hidden when a tab is opened; restored on Back to Main Page) -->
   <div id="mainTabBar" class="tab-bar">
-    <button id="homeInfoBtn" class="home-info-btn" onclick="showHomeInfo()">🏠 मुख्य सूचना एवं संपर्क सूत्र देखें / View Event Details</button>
     <button class="tab-btn" onclick="openTab('tab-reg', this)">📝 Online Registration</button>
     <a class="tab-btn ext-link" href="https://drive.google.com/drive/folders/1gurwatnShSi4k1qz76TlT9-sggK4maXy?usp=drive_link" target="_blank" rel="noopener">📚 Previous Questions ↗</a>
     <button class="tab-btn" onclick="openTab('tab-stu', this)">🎓 Student Portal</button>
@@ -768,7 +782,7 @@
   <!-- TAB 2: STUDENT STATUS PORTAL               -->
   <!-- ========================================== -->
   <div id="tab-stu" class="tab-section">
-    <h3 class="sec-title">Student Status &amp; Admit Card Portal</h3>
+    <h3 class="sec-title">Student Status Portal</h3>
     <label>Full Name or Registration ID</label>
     <input type="text" id="stu_searchBox" placeholder="Enter Full Name or ID (e.g. GJQ27-0001)">
     <label>Date of Birth (DOB)</label>
@@ -781,7 +795,7 @@
   <!-- TAB 3: CENTRE VERIFICATION PORTAL          -->
   <!-- ========================================== -->
   <div id="tab-cen" class="tab-section">
-    <h3 class="sec-title">Payment Centre Verification Portal</h3>
+    <h3 class="sec-title">Centre Verification Portal</h3>
 
     <div id="cen_loginDiv">
       <select id="cen_centreName"><option value="">-- Loading Centres... --</option></select>
@@ -801,7 +815,7 @@
   <!-- TAB 4: LIBRARY ADMIN VERIFICATION PORTAL   -->
   <!-- ========================================== -->
   <div id="tab-lib" class="tab-section">
-    <h3 class="sec-title">Payment Verification Portal (Library)</h3>
+    <h3 class="sec-title">Library Verification Portal</h3>
 
     <div id="lib_loginDiv">
       <input type="text" id="lib_adminName" placeholder="Enter Verifier Name">
@@ -1008,8 +1022,10 @@
   // TAB SWITCHER & HOME INFO TOGGLE
   // ==========================================
   function openTab(tabId, btnEl) {
-    document.getElementById('eventInfoBox').style.display = 'none';
-    document.getElementById('homeInfoBtn').style.display = 'block';
+    // Completely hide all tabs and event info box using .hidden (!important)
+    document.getElementById('mainTabBar').classList.add('hidden');
+    document.getElementById('eventInfoBox').classList.add('hidden');
+    document.getElementById('backHomeBar').classList.remove('hidden');
 
     var sections = document.querySelectorAll('.tab-section');
     for (var i = 0; i < sections.length; i++) sections[i].classList.remove('active');
@@ -1017,13 +1033,15 @@
     for (var j = 0; j < buttons.length; j++) buttons[j].classList.remove('active');
 
     document.getElementById(tabId).classList.add('active');
-    btnEl.classList.add('active');
+    if (btnEl) btnEl.classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function showHomeInfo() {
-    document.getElementById('eventInfoBox').style.display = 'block';
-    document.getElementById('homeInfoBtn').style.display = 'none';
+    // Restore all tabs and event info box
+    document.getElementById('mainTabBar').classList.remove('hidden');
+    document.getElementById('eventInfoBox').classList.remove('hidden');
+    document.getElementById('backHomeBar').classList.add('hidden');
 
     var sections = document.querySelectorAll('.tab-section');
     for (var i = 0; i < sections.length; i++) sections[i].classList.remove('active');
