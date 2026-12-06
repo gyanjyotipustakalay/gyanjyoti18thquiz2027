@@ -501,7 +501,7 @@
 
   <!-- BACK TO MAIN PAGE BUTTON (Hidden on home screen; shown when any tab is clicked) -->
   <div id="backHomeBar" class="back-home-bar hidden">
-    <button class="home-info-btn" onclick="showHomeInfo()">🏠 मुख्य पेज पर वापस जाएं / Back to Main Page</button>
+    <button class="home-info-btn" onclick="goBackOneStep()">🏠 मुख्य पेज पर वापस जाएं / Back to Main Page</button>
   </div>
 
   <!-- MOBILE-FIRST NAVIGATION TABS (Hidden when a tab is opened; restored on Back to Main Page) -->
@@ -704,7 +704,7 @@
         <input type="text" id="reg_address" placeholder="VILLAGE, POST, BLOCK, DISTRICT" oninput="this.value=this.value.toUpperCase()">
 
         <div class="btn-row-2">
-          <button class="action-btn btn-secondary" onclick="reg_backToInstructions()">⬅ Instructions</button>
+          <button class="action-btn btn-secondary" onclick="goBackOneStep()">⬅ Instructions</button>
           <button class="action-btn" onclick="reg_goStep2()">Save &amp; Next ➔</button>
         </div>
       </div>
@@ -745,7 +745,7 @@
         </div>
 
         <div class="btn-row-2">
-          <button class="action-btn btn-secondary" onclick="reg_goStep1()">⬅ Back</button>
+          <button class="action-btn btn-secondary" onclick="goBackOneStep()">⬅ Back</button>
           <button class="action-btn" onclick="reg_goStep3()">Preview Application ➔</button>
         </div>
       </div>
@@ -765,7 +765,7 @@
         </label>
 
         <div class="btn-row-2">
-          <button class="action-btn btn-secondary" id="reg_back3Btn" onclick="reg_goStep2()">⬅ Edit Details</button>
+          <button class="action-btn btn-secondary" id="reg_back3Btn" onclick="goBackOneStep()">⬅ Edit Details</button>
           <button class="action-btn btn-success" id="reg_submitBtn" onclick="reg_submitFinal()">✔ Confirm &amp; Submit</button>
         </div>
       </div>
@@ -971,6 +971,72 @@
   var SHARED_CENTRE_LIST = [];
 
   // ==========================================
+  // MOBILE BACK BUTTON (1-STEP BACK HISTORY HANDLER)
+  // ==========================================
+  var isHandlingPopState = false;
+
+  // Set initial home state in browser history so back button stays inside the portal
+  if (window.history && window.history.replaceState) {
+    window.history.replaceState({ view: 'home' }, '', window.location.pathname + window.location.search);
+  }
+
+  function pushNavHistory(stateObj) {
+    if (!isHandlingPopState && window.history && window.history.pushState) {
+      window.history.pushState(stateObj, '', window.location.pathname + window.location.search);
+    }
+  }
+
+  function goBackOneStep() {
+    if (window.history && window.history.length > 1) {
+      window.history.back();
+    } else {
+      showHomeInfo(true);
+    }
+  }
+
+  window.addEventListener('popstate', function(event) {
+    isHandlingPopState = true;
+    var st = event.state;
+
+    if (!st || st.view === 'home') {
+      showHomeInfo(true);
+    } else if (st.view === 'tab') {
+      openTab(st.tabId, null, true);
+      if (st.tabId === 'tab-reg') {
+        if (st.step === 0 || !st.step) reg_backToInstructions(true);
+        else if (st.step === 1) reg_goStep1(true);
+        else if (st.step === 2) reg_goStep2(true);
+        else if (st.step === 3) reg_goStep3(true);
+      } else if (st.tabId === 'tab-cen') {
+        if (st.sub === 'list') {
+          document.getElementById('cen_loginDiv').style.display = 'none';
+          document.getElementById('cen_listDiv').style.display = 'block';
+        } else {
+          document.getElementById('cen_loginDiv').style.display = 'block';
+          document.getElementById('cen_listDiv').style.display = 'none';
+        }
+      } else if (st.tabId === 'tab-lib') {
+        if (st.sub === 'panel') {
+          document.getElementById('lib_loginDiv').style.display = 'none';
+          document.getElementById('lib_panelDiv').style.display = 'block';
+        } else {
+          document.getElementById('lib_loginDiv').style.display = 'block';
+          document.getElementById('lib_panelDiv').style.display = 'none';
+        }
+      } else if (st.tabId === 'tab-libreg') {
+        if (st.sub === 'form') {
+          document.getElementById('libreg_loginDiv').style.display = 'none';
+          document.getElementById('libreg_formDiv').style.display = 'block';
+        } else {
+          document.getElementById('libreg_loginDiv').style.display = 'block';
+          document.getElementById('libreg_formDiv').style.display = 'none';
+        }
+      }
+    }
+    isHandlingPopState = false;
+  });
+
+  // ==========================================
   // MASTER CENTRE AUTO-SYNC LOADER
   // ==========================================
   function syncAllCentreDropdowns() {
@@ -1021,8 +1087,7 @@
   // ==========================================
   // TAB SWITCHER & HOME INFO TOGGLE
   // ==========================================
-  function openTab(tabId, btnEl) {
-    // Completely hide all tabs and event info box using .hidden (!important)
+  function openTab(tabId, btnEl, skipHistory) {
     document.getElementById('mainTabBar').classList.add('hidden');
     document.getElementById('eventInfoBox').classList.add('hidden');
     document.getElementById('backHomeBar').classList.remove('hidden');
@@ -1035,10 +1100,13 @@
     document.getElementById(tabId).classList.add('active');
     if (btnEl) btnEl.classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (!skipHistory) {
+      pushNavHistory({ view: 'tab', tabId: tabId, step: 0, sub: 'login' });
+    }
   }
 
-  function showHomeInfo() {
-    // Restore all tabs and event info box
+  function showHomeInfo(skipHistory) {
     document.getElementById('mainTabBar').classList.remove('hidden');
     document.getElementById('eventInfoBox').classList.remove('hidden');
     document.getElementById('backHomeBar').classList.add('hidden');
@@ -1048,6 +1116,10 @@
     var buttons = document.querySelectorAll('.tab-btn');
     for (var j = 0; j < buttons.length; j++) buttons[j].classList.remove('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (!skipHistory) {
+      pushNavHistory({ view: 'home' });
+    }
   }
 
   // ==========================================
@@ -1060,12 +1132,16 @@
     }
     document.getElementById('reg_step0').style.display = 'none';
     document.getElementById('reg_formWrapper').style.display = 'block';
-    reg_goStep1();
+    reg_goStep1(false);
   }
 
-  function reg_backToInstructions() {
+  function reg_backToInstructions(skipHistory) {
     document.getElementById('reg_formWrapper').style.display = 'none';
     document.getElementById('reg_step0').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (!skipHistory) {
+      pushNavHistory({ view: 'tab', tabId: 'tab-reg', step: 0 });
+    }
   }
 
   function reg_setStepper(step) {
@@ -1077,15 +1153,21 @@
     }
   }
 
-  function reg_goStep1() {
+  function reg_goStep1(skipHistory) {
+    document.getElementById('reg_formWrapper').style.display = 'block';
+    document.getElementById('reg_step0').style.display = 'none';
     document.getElementById('reg_step1').style.display = 'block';
     document.getElementById('reg_step2').style.display = 'none';
     document.getElementById('reg_step3').style.display = 'none';
     document.getElementById('reg_step4').style.display = 'none';
     reg_setStepper(1);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (!skipHistory) {
+      pushNavHistory({ view: 'tab', tabId: 'tab-reg', step: 1 });
+    }
   }
 
-  function reg_goStep2() {
+  function reg_goStep2(skipHistory) {
     var name = document.getElementById('reg_name').value.trim();
     var father = document.getElementById('reg_father').value.trim();
     var mother = document.getElementById('reg_mother').value.trim();
@@ -1096,19 +1178,28 @@
     var school = document.getElementById('reg_school').value.trim();
     var address = document.getElementById('reg_address').value.trim();
 
-    if (!name || !father || !mother || !dob || !gender || !sClass || !school || !address) {
-      alert('Please fill all mandatory (*) fields in Step 1.');
-      return;
-    }
-    if (!/^\d{10}$/.test(mobile)) {
-      alert('Please enter a valid 10-digit WhatsApp / Mobile Number.');
-      return;
+    if (!skipHistory) {
+      if (!name || !father || !mother || !dob || !gender || !sClass || !school || !address) {
+        alert('Please fill all mandatory (*) fields in Step 1.');
+        return;
+      }
+      if (!/^\d{10}$/.test(mobile)) {
+        alert('Please enter a valid 10-digit WhatsApp / Mobile Number.');
+        return;
+      }
     }
 
+    document.getElementById('reg_formWrapper').style.display = 'block';
+    document.getElementById('reg_step0').style.display = 'none';
     document.getElementById('reg_step1').style.display = 'none';
     document.getElementById('reg_step2').style.display = 'block';
     document.getElementById('reg_step3').style.display = 'none';
+    document.getElementById('reg_step4').style.display = 'none';
     reg_setStepper(2);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (!skipHistory) {
+      pushNavHistory({ view: 'tab', tabId: 'tab-reg', step: 2 });
+    }
   }
 
   function reg_onModeChange() {
@@ -1128,23 +1219,29 @@
     }
   }
 
-  function reg_goStep3() {
+  function reg_goStep3(skipHistory) {
     var mode = document.getElementById('reg_mode').value;
     var centre = document.getElementById('reg_centreSelect').value;
     var utr = document.getElementById('reg_utr').value.trim();
 
-    if (!mode) { alert('Please select Payment Mode.'); return; }
-    if (mode === 'CASH AT PAYMENT CENTRE' && !centre) {
-      alert('Please select your Payment Centre.');
-      return;
-    }
-    if (mode === 'ONLINE / UPI' && !/^\d{12}$/.test(utr)) {
-      alert('Please enter a valid 12-digit UTR / UPI Reference Number.');
-      return;
+    if (!skipHistory) {
+      if (!mode) { alert('Please select Payment Mode.'); return; }
+      if (mode === 'CASH AT PAYMENT CENTRE' && !centre) {
+        alert('Please select your Payment Centre.');
+        return;
+      }
+      if (mode === 'ONLINE / UPI' && !/^\d{12}$/.test(utr)) {
+        alert('Please enter a valid 12-digit UTR / UPI Reference Number.');
+        return;
+      }
     }
 
-    var dobRaw = document.getElementById('reg_dob').value.split('-');
-    var dobDisp = dobRaw[2] + '/' + dobRaw[1] + '/' + dobRaw[0];
+    var dobVal = document.getElementById('reg_dob').value;
+    var dobDisp = dobVal;
+    if (dobVal && dobVal.indexOf('-') !== -1) {
+      var dobRaw = dobVal.split('-');
+      dobDisp = dobRaw[2] + '/' + dobRaw[1] + '/' + dobRaw[0];
+    }
     var modeWithFee = mode + ' (₹50/-)';
 
     var rows = [
@@ -1167,9 +1264,17 @@
     document.getElementById('reg_previewTable').innerHTML = tblHtml;
     document.getElementById('reg_agree').checked = false;
 
+    document.getElementById('reg_formWrapper').style.display = 'block';
+    document.getElementById('reg_step0').style.display = 'none';
+    document.getElementById('reg_step1').style.display = 'none';
     document.getElementById('reg_step2').style.display = 'none';
     document.getElementById('reg_step3').style.display = 'block';
+    document.getElementById('reg_step4').style.display = 'none';
     reg_setStepper(3);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (!skipHistory) {
+      pushNavHistory({ view: 'tab', tabId: 'tab-reg', step: 3 });
+    }
   }
 
   function reg_submitFinal() {
@@ -1257,7 +1362,7 @@
     document.getElementById('reg_utr').value = '';
     document.getElementById('reg_readInst').checked = false;
     reg_onModeChange();
-    reg_backToInstructions();
+    reg_backToInstructions(false);
   }
 
   // ==========================================
@@ -1348,6 +1453,7 @@
 
         document.getElementById('cen_loginDiv').style.display = 'none';
         document.getElementById('cen_listDiv').style.display = 'block';
+        pushNavHistory({ view: 'tab', tabId: 'tab-cen', sub: 'list' });
         cen_renderList();
       })
       .catch(function() {
@@ -1490,6 +1596,7 @@
           document.getElementById('lib_loginDiv').style.display = 'none';
           document.getElementById('lib_panelDiv').style.display = 'block';
           document.getElementById('lib_activeVerifierBadge').innerText = 'Verifier: ' + lib_savedAdminName;
+          pushNavHistory({ view: 'tab', tabId: 'tab-lib', sub: 'panel' });
         }
         lib_renderStudents();
       })
@@ -1672,6 +1779,7 @@
         document.getElementById('libreg_loginDiv').style.display = 'none';
         document.getElementById('libreg_formDiv').style.display = 'block';
         document.getElementById('libreg_activeAdminBadge').innerText = 'Admin: ' + libreg_adminNameSaved + ' (Offline Entry Mode - ₹60)';
+        pushNavHistory({ view: 'tab', tabId: 'tab-libreg', sub: 'form' });
       })
       .catch(function() {
         btn.disabled = false;
